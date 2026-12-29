@@ -1,0 +1,804 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\eps}{\varepsilon}
+\newcommand{\M}{\R^{2\times2}}\newcommand{\SO}{\mathrm{SO}(2)}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\dist}{\operatorname{dist}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dx}{\,dx}\newcommand{\Hone}{\mathcal H^1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\In}{\mathrm{in}}\newcommand{\Out}{\mathrm{out}}
+\newcommand{\Po}{\mathcal P^{\Out}}\newcommand{\Pin}{\mathcal P^{\In}}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}\ }
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{A family of isotropic quasiconvex functions on $2\times2$ matrices\\ that are not polyconvex}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+For every $\delta>0$ we define an explicit function $S_\delta$ of the two signed singular values of a $2\times2$ matrix and prove that it is quasiconvex. The function $S_\delta$ is isotropic, has linear growth and is not polyconvex, not even when it is restricted to matrices with positive determinant. It is built from three simple pieces: zero or a convex function where the larger singular value is at most $1$, minus the determinant of $F-\Theta$, where $\Theta$ is the rotation nearest to $F$, in a bounded region, and a convex function elsewhere. The proof compares the deformation gradient with that of a Lipschitz map. For $c>1$ we choose a closed set $K$ on which the deformation $u$ is $c$-Lipschitz, extend $u|_K$ to a $c$-Lipschitz map, and show that the quasiconvexity inequality follows if the integral of one explicit function over the complement of $K$ is nonnegative. We then decrease $c$ from $\Lip(u)$ to $1+\delta$. Points have to be removed from $K$, which has a cost, and the integral over the complement grows, which is a gain. Both are concentrated on the segments that $u$ stretches by exactly the factor $c$, and along each of these segments the cost is at most the gain. The result does not decide Morrey's question whether rank-one convexity implies quasiconvexity for $2\times2$ matrices. The main theorem has been verified in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+A continuous function $W:\M\to\R$ is \emph{quasiconvex} if
+\begin{equation}\label{qc}
+\int_Q W(F_0+\nabla\varphi)\dx\ \ge\ W(F_0)
+\end{equation}
+for all $F_0\in\M$ and all $Q$-periodic Lipschitz maps $\varphi:\R^2\to\R^2$,
+where $Q=[0,1]^2$. This is equivalent to the definition with compactly supported test fields. Quasiconvexity was introduced by Morrey \cite{Morrey} as the condition that corresponds to weak lower semicontinuity of $\int W(\nabla u)$. It lies between two conditions that are easier to check. \emph{Polyconvexity} means that $W(F)$ is a convex function of $(F,\det F)$, and \emph{rank-one convexity} means that $W$ is convex along every line $F+t\,a\otimes b$. One has
+\[\text{polyconvex}\ \Longrightarrow\ \text{quasiconvex}\ \Longrightarrow\ \text{rank-one convex}.\]
+Whether the last implication can be reversed is Morrey's question. The answer is no for maps with values in $\R^m$, $m\ge3$ \cite{Sverak92}, and recent preprints give the same answer for $m=2$ and domains of dimension at least three \cite{Cassese,ABGP}. For $2\times2$ matrices the question is open.
+
+It is also open for \emph{isotropic} functions of $2\times2$ matrices, that is, for functions with $W(\Theta F\Theta')=W(F)$ for all rotations $\Theta,\Theta'\in\SO$. This is the case that matters in planar nonlinear elasticity \cite{Ball77,BallOpen}. For several subclasses rank-one convexity is known to imply quasiconvexity or even polyconvexity: for functions on $\mathrm{SL}(2)$ \cite{GMN}, for isochoric energies \cite{MGN}, for homogeneous quartic polynomials \cite{BP}, and under other homogeneity assumptions \cite{GK}. In three dimensions isotropy does not help: there are isotropic functions on $3\times3$ matrices that are rank-one convex and not quasiconvex \cite{Song}.
+
+One difficulty in the plane is that few isotropic functions are known to be quasiconvex without being polyconvex. The main examples are the Burkholder function and its relatives, whose quasiconvexity was first proved in special cases \cite{AIPS,AFGKK,Guerra} and then in general \cite{Agazzi}, and the \emph{truncated determinant}
+\begin{equation}\label{Ddef}
+\D(F)=\begin{cases}\det F&\text{if }|F|\le1,\\ 2|a_+|-1&\text{if }|F|>1,\end{cases}
+\end{equation}
+found by Burkholder \cite{Burkholder} and, independently, by \v{S}ver\'ak \cite{Sverak90}. Here $|F|$ is the operator norm and $a_+$ is the conformal part of $F$, see \eqref{conformal}. Its quasiconvexity was proved only recently, by Agazzi et al.\ \cite{Agazzi}. In this paper we prove the quasiconvexity of a one-parameter family of isotropic functions.
+
+\subsection{The functions $S_\delta$ and the main result}
+
+We identify $\R^2$ with the complex plane and write
+\begin{equation}\label{conformal}
+Fz=a_+z+a_-\bar z,\qquad P=|a_+|,\quad\rho=|a_-|,\qquad x=P+\rho,\quad y=P-\rho .
+\end{equation}
+Then $x=|F|$ is the operator norm, $|y|\le x$, and $\det F=xy=P^2-\rho^2$. So $x$ and $y$ are the singular values of $F$, where the smaller one carries the sign of the determinant; for $\det F>0$ they are the principal stretches. For $\delta>0$ let
+\begin{equation}\label{Sdef}
+p=x-1,\quad q=1-y,\quad\ell_\delta=\delta(x-y-\delta),\qquad
+S_\delta(F)=\begin{cases}\max(0,\ell_\delta)&\text{if }p\le0,\\ pq&\text{if }0\le p\le\delta\text{ and }q\le\delta,\\ \ell_\delta&\text{otherwise.}\end{cases}
+\end{equation}
+The regions are shown in Figure \ref{fig}. The identity
+\begin{equation}\label{id}
+pq-\ell_\delta=(p-\delta)(q-\delta)
+\end{equation}
+shows that $S_\delta$ is well defined and continuous. It is isotropic because it depends only on $P$ and $\rho$. Since $x-y=2\rho$, the function $\ell_\delta=\delta(2\rho-\delta)$ is convex. In the middle region $S_\delta=(x-1)(1-y)=2P-1-\det F$, which equals $-\det(F-\Theta)$ with $\Theta\in\SO$ the rotation nearest to $F$ when $a_+\ne0$.
+
+\begin{theorem}\label{main}
+Let $\delta>0$, let $F_0\in\M$, and let $u:\R^2\to\R^2$ be a Lipschitz map such that $u-F_0x$ is $Q$-periodic. Then
+\begin{equation}\label{mainineq}
+\int_Q S_\delta(\nabla u)\dx\ \ge\ S_\delta(F_0).
+\end{equation}
+That is, $S_\delta$ is quasiconvex on $\M$.
+\end{theorem}
+
+\begin{proposition}\label{notpoly}
+For every $\delta>0$ the function $S_\delta$ is not polyconvex. More precisely, there is no convex function $g$ on the convex hull of $\{(F,\det F):\det F>0\}$ with $S_\delta(F)=g(F,\det F)$ whenever $\det F>0$.
+\end{proposition}
+\begin{proof}
+Suppose that $g$ exists and let $A=\frac12I$. Near $A$ we have $x<1$ and $\ell_\delta<0$, so $S_\delta=0$. For $F$ near $A$ and small $h$, the matrices $F\pm hI$ have mean $F$ and their determinants have mean $\det F+h^2$, while $F\pm h\diag(1,-1)$ have mean $F$ and determinants with mean $\det F-h^2$. Hence $(A,\det A)$ is an interior point of the convex hull, and $g$ has an affine support there. Since $\det(A+H)$ is the sum of $\det A$, a linear function of $H$ and $\det H$, there are $B\in\M$ and $\kappa\in\R$ with
+\[S_\delta(A+H)\ \ge\ B\cdot H+\kappa\det H\qquad\text{whenever }\det(A+H)>0 .\]
+For small $H$ the left-hand side is $0$. Replacing $H$ by $\pm hH$, dividing by $h$ and letting $h\to0$ we get $B=0$. Then $H=hI$ and $H=h\diag(1,-1)$ give $\kappa\le0$ and $\kappa\ge0$. So $S_\delta\ge0$ on $\{\det F>0\}$. But $S_\delta\bigl((1+\frac\delta2)I\bigr)=-\frac{\delta^2}4$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=2.35,>=stealth]
+\begin{scope}
+\clip (0,-1.05) rectangle (2.75,2.3);
+\fill[black!4] (0,0)--(2.75,2.75)--(2.75,-2.75)--cycle;
+\fill[black!20] (1,0.5)--(1,1)--(1.5,1.5)--(1.5,0.5)--cycle;
+\end{scope}
+\draw[->] (-0.05,0)--(2.9,0) node[right]{$x$};
+\draw[->] (0,-1.05)--(0,2.35) node[above]{$y$};
+\draw (0,0)--(2.3,2.3) node[right]{\small $y=x$};
+\draw (0,0)--(1.05,-1.05) node[right,fill=black!4,inner sep=1pt,xshift=3pt]{\small $y=-x$};
+\draw[thick] (0.25,-0.25)--(1,0.5);
+\draw[thick] (1,1)--(1,0.5)--(1.5,0.5)--(1.5,1.5);
+\draw[thick,dotted] (1,1)--(1.5,1);
+\draw[dashed] (1,0.5)--(1,-1);
+\draw[thick,dotted] (1.5,1)--(2.75,2.25);
+\node at (0.62,0.36) {\small $0$};
+\node at (1.2,0.75) {\small $pq$};
+\node at (2.1,0.55) {\small $\ell_\delta$};
+\node at (0.78,-0.36) {\small $\ell_\delta$};
+\node[left] at (1,-0.86) {};
+\draw (1,0.03)--(1,-0.03);\node[below right=-1pt] at (1,0) {\small $1$};
+\draw (1.5,0.03)--(1.5,-0.03) node[below]{\small $1+\delta$};
+\node[left] at (0,1) {\small $1$};\draw (-0.03,1)--(0.03,1);
+\node[left] at (0,0.5) {\small $1-\delta$};\draw (-0.03,0.5)--(0.03,0.5);
+\end{tikzpicture}
+\caption{The function $S_\delta$ in terms of the signed singular values $x\ge|y|$, drawn for $\delta=\frac12$. It vanishes in the region marked $0$, equals $pq=(x-1)(1-y)$ in the shaded region, and equals the convex function $\ell_\delta=\delta(x-y-\delta)$ elsewhere. It is negative above the dotted line, that is, for $x>1$, $y>1$ and $x-y<\delta$.}\label{fig}
+\end{figure}
+
+\begin{remark}\label{growth}
+(i) By Lemma \ref{pw}(a) below, $S_\delta\ge\ell_\delta\ge-\delta^2$, and $S_\delta(F)\le C_\delta(1+|F|)$. So $S_\delta+\delta^2$ is a nonnegative isotropic quasiconvex function of linear growth. By the classical theorems \cite{AcerbiFusco,Dacorogna} the functional $\int_\Omega S_\delta(\nabla u)\dx$ is weakly lower semicontinuous on $W^{1,s}(\Omega;\R^2)$ for bounded open $\Omega$ and $s>1$.
+
+(ii) Quasiconvexity implies rank-one convexity, so $S_\delta$ is not a counterexample to the converse implication, and Theorem \ref{main} does not answer Morrey's question.
+
+(iii) The inequality has no slack. Let $\delta'=\min(\delta,1)$. For $|a|\le\delta'$ and $0\le b\le\delta'$ we have $S_\delta(\diag(1+a,1+b))=-ab$, which is an affine function of $a$. Hence equality holds in \eqref{mainineq} for $u(x)=(x_1+f_1(x_1),(1+b)x_2)$ if $f_1$ is periodic and $|f_1'|\le\delta'$, although the positive and the negative part of $S_\delta(\nabla u)$ do not vanish if $b>0$ and $f_1$ is not constant. Similarly, $S_\delta(\diag(1,1-b))=0$. So the second-order laminate with the gradients $\diag(1\pm a,1+b)$, $0<a,b\le\delta'$, with weights $\frac14$ each, and $\diag(1,1-b)$, with weight $\frac12$, shows that equality is approached for $F_0=I$ as well.
+\end{remark}
+
+To our knowledge the functions $S_\delta$ have not been considered before. They are close to known functions in the following sense. The restriction of $S_\delta$ to $\{x\ge1\}$ is a supremum of translates of a rescaled truncated determinant composed with a reflection (Lemma \ref{EG}); taking suprema over families of quasiconvex functions obtained from \cite{Agazzi} also appears in \cite{DP}. Separating functions of a similar form were introduced by Sz\'ekelyhidi \cite{Szekelyhidi}, and Guerra \cite{Guerra} proved that they are quasiconvex on symmetric matrices. The new part of Theorem \ref{main} is the inequality at matrices $F_0$ with $|F_0|\le1$ and $\ell_\delta(F_0)<0$, where $S_\delta$ can be larger than this supremum.
+
+\subsection{Idea of the proof}
+
+The cases $|F_0|\ge1$ and $\ell_\delta(F_0)\ge0$ are short (Section \ref{sec:red}). In the remaining case $S_\delta(F_0)=0$, and we have to prove $\int_QS_\delta(\nabla u)\ge0$. Put $c=1+\delta$ and
+\[G_c(F)=(x-c)(y+c).\]
+\begin{enumerate}
+\item Suppose there is a closed periodic set $K$ such that $u$ is $c$-Lipschitz on $K$ and $\int_{Q\setminus K}G_c(\nabla u)\ge0$. Then the inequality holds (Theorem \ref{crit}). To see this, one extends $u|_K$ to a periodic $c$-Lipschitz map $v$ and compares $\nabla u$ and $\nabla v$. This uses only that $\int_Q\det\nabla u=\int_Q\det\nabla v$ and that one simple function is quasiconvex.
+\item Let $H(c)$ be the largest value of the integral over all admissible $K$. For $c\ge\Lip(u)$ we may take $K=\R^2$, so $H(c)\ge0$. We decrease $c$. The set $K$ must give up some points, which is a \emph{cost}, and the integral over the complement grows, which is a \emph{gain}. If the cost is at most the gain, then $H(c)/c$ does not decrease as $c$ decreases, and $H(c)\ge0$ for all $c>1$.
+\item Cost and gain are concentrated on \emph{taut} segments, whose end points $p,q\in K$ satisfy $|u(p)-u(q)|=c|p-q|$. Along each taut segment the density of the gain is an affine function. Its integral is the length times the mean of the two end values, and this is at least the cost at the two ends, up to an arbitrarily small relative error (Sections \ref{sec:setup}--\ref{sec:near}).
+\item Two technical difficulties remain. The set $K$ has no a priori regularity (Sections \ref{sec:bdry} and \ref{sec:area}), and taut segments may end at points where $|\nabla u|$ is close to $c$ (Sections \ref{sec:layer} and \ref{sec:near}). For the second one we perturb $u$ into general position (Section \ref{sec:generic}).
+\end{enumerate}
+
+Theorem \ref{main} has been formalised in Lean; Section \ref{sec:ver} describes what has been verified and how the formal proof is related to the one given here.
+
+\paragraph{Notation.} $|\cdot|$ is the Euclidean norm of vectors and the operator norm of matrices. For a $2\times 2$ matrix, $x,y,P,\rho$ are as in \eqref{conformal}; we also write $x(p)=|\nabla u(p)|$ for a point $p\in\R^2$. We use the letters $p,q$ for points of the plane from Section \ref{sec:bdry} on; in Sections 1 and 2 they are the numbers in \eqref{Sdef}. ``Periodic'' means invariant under translations by $\Z^2$. For a vector $e$, $e^\perp$ is $e$ rotated by $\pi/2$. The letter $C$ denotes constants that may change from line to line.
+
+\section{Pointwise inequalities and reduction}\label{sec:red}
+
+We use Kirszbraun's theorem, Rademacher's theorem, the theorems of Lusin and Egorov, the area formula, and Sard's theorem for $C^1$ maps between spaces of equal dimension \cite{Kirszbraun,Sard,EG}, and the following result.
+
+\begin{theorem}[Agazzi et al.\ {\cite[Theorem 1]{Agazzi}}]\label{trunc}
+The function $\D$ in \eqref{Ddef} is quasiconvex on $\M$.
+\end{theorem}
+
+Since \cite{Agazzi} is a recent preprint, we give a complete proof, for Lipschitz test fields, in Appendix \ref{app}. The method is that of \cite{Agazzi}.
+
+\begin{lemma}\label{EG}
+Let $E_1(F)=(x-1)(1-y)$ if $x\ge1$ and $E_1(F)=0$ if $x\le1$. Let $\bar S_\delta(F)=pq$ if $p\le\delta$ and $q\le\delta$, and $\bar S_\delta(F)=\ell_\delta$ otherwise. Then $E_1$ and $\bar S_\delta$ are quasiconvex on $\M$.
+\end{lemma}
+\begin{proof}
+For $x>1$ we have $\D-\det=x+y-1-xy=(x-1)(1-y)$. So $E_1=\D-\det$ is quasiconvex.
+
+Composing $\D$ with a reflection, which exchanges $a_+$ and $a_-$ and changes the sign of $\det$, and rescaling, we see that
+\[U_\delta(F)=\begin{cases}\rho^2-P^2&\text{if }|F|\le\delta,\\2\delta\rho-\delta^2&\text{if }|F|>\delta\end{cases}\]
+is quasiconvex. As $\rho^2-P^2-(2\delta\rho-\delta^2)=(\delta-\rho)^2-P^2$, which is nonnegative for $P+\rho\le\delta$, the function $U_\delta$ is nonincreasing in $P$ for fixed $\rho$. If $\Theta\in\SO$ is the rotation by the angle $\theta$, then $F-\Theta$ has the same $\rho$ as $F$, and its $P$ is $|a_+-e^{i\theta}|$, with minimum $|P-1|$. Therefore $\sup_\Theta U_\delta(F-\Theta)$ equals $\rho^2-(P-1)^2=pq$ if $|P-1|+\rho\le\delta$, that is, if $p\le\delta$ and $q\le\delta$, and it equals $\ell_\delta$ otherwise. This is $\bar S_\delta$. A supremum of quasiconvex functions is quasiconvex if it is finite.
+\end{proof}
+
+\begin{lemma}\label{pw}
+Let $c=1+\delta$. {\rm(a)} $S_\delta\ge\ell_\delta$. {\rm(b)} $S_\delta\ge E_1$ where $x\le c$. {\rm(c)} $S_\delta=\bar S_\delta$ where $x\ge1$, and $S_\delta\ge\bar S_\delta$ everywhere.
+\end{lemma}
+\begin{proof}
+If $p,q\le\delta$, then $pq\ge\ell_\delta$ by \eqref{id}. This gives (a). For (b), if $p\le0$ then $E_1=0\le S_\delta$. Let $0\le p\le\delta$. If $q\le\delta$, then $S_\delta=pq=E_1$; if $q>\delta$, then $E_1=pq\le\ell_\delta=S_\delta$ by \eqref{id}. The first part of (c) is the definition. If $p<0$, then $y\le x<1$ and $q>0$. For $q\le\delta$ we get $\bar S_\delta=pq\le0\le S_\delta$, and for $q>\delta$ we get $\bar S_\delta=\ell_\delta\le S_\delta$.
+\end{proof}
+
+\paragraph{Reduction of Theorem \ref{main}.} Let $u$ and $F_0$ be as in Theorem \ref{main}.
+\begin{itemize}
+\item If $|F_0|\ge1$, then by Lemmas \ref{EG} and \ref{pw}(c) $\int_QS_\delta(\nabla u)\ge\int_Q\bar S_\delta(\nabla u)\ge\bar S_\delta(F_0)=S_\delta(F_0)$.
+\item If $|F_0|\le1$ and $\ell_\delta(F_0)\ge0$, then $S_\delta(F_0)=\ell_\delta(F_0)$. The function $\ell_\delta$ is convex, and we use Lemma \ref{pw}(a) and Jensen's inequality.
+\item If $|F_0|\le1$ and $\ell_\delta(F_0)\le0$, then $S_\delta(F_0)=0$.
+\end{itemize}
+So Theorem \ref{main} follows from
+\begin{equation}\label{goal}
+|F_0|\le1\quad\Longrightarrow\quad\int_QS_\delta(\nabla u)\dx\ge0 .
+\end{equation}
+The rest of the paper proves \eqref{goal}. From now on, unless stated otherwise, $c=1+\delta$ and
+\begin{equation}\label{G}
+G_c(F)=(x-c)(y+c)=\det F+2c\rho-c^2 .
+\end{equation}
+
+\begin{lemma}\label{lem3}
+{\rm(a)} $\displaystyle\ell_\delta=\delta-\frac\delta c\det F+\frac\delta cG_c(F)$. {\rm(b)} If $|F|\le c$, then $\displaystyle E_1(F)\le\delta-\frac\delta c\det F$, with equality if $|F|=c$.
+\end{lemma}
+\begin{proof}
+(a) By \eqref{G} the right-hand side is $\delta+\frac\delta c(2c\rho-c^2)=\delta+2\delta\rho-\delta c=2\delta\rho-\delta^2$. (b) If $x\le1$, then $E_1=0$ and $\det F\le x^2\le1\le c$. If $1\le x\le c$, we expand and use $c-\delta=1$:
+\[\delta-\frac\delta cxy-(x-1)(1-y)=\frac1c\bigl(c^2-c(x+y)+xy\bigr)=\frac1c(c-x)(c-y)\ge0 .\qedhere\]
+\end{proof}
+
+\section{Periodic Lipschitz extension}
+
+\begin{lemma}\label{ext}
+Let $c>0$, let $u:\R^2\to\R^2$ be such that $u-F_0x$ is periodic, and let $K\subset\R^2$ be a nonempty closed periodic set with $|u(a)-u(b)|\le c|a-b|$ for all $a,b\in K$. Then there is a $c$-Lipschitz map $v:\R^2\to\R^2$ with $v=u$ on $K$ such that $v-F_0x$ is periodic.
+\end{lemma}
+\begin{proof}
+By Kirszbraun's theorem $u|_K$ has a $c$-Lipschitz extension, which need not be periodic. The set $\mathcal E$ of all such extensions is convex, and it is compact for locally uniform convergence. For $n\in\Z^2$ let $(T_nv)(x)=v(x+n)-F_0n$. Since $K$ is periodic and $u(x+n)=u(x)+F_0n$, the maps $T_n$ send $\mathcal E$ into itself, and they commute.
+
+Take $v_0\in\mathcal E$, let $e_1,e_2$ be the standard basis, and let $v_N=N^{-2}\sum_{0\le i,j<N}T_{ie_1+je_2}v_0\in\mathcal E$. Two elements of $\mathcal E$ agree on $K$, so they differ at $x$ by at most $2c\dist(x,K)$. The sum telescopes and
+\[|T_{e_1}v_N-v_N|(x)\le N^{-2}\sum_{0\le j<N}|T_{Ne_1+je_2}v_0-T_{je_2}v_0|(x)\le\frac{2c\dist(x,K)}N .\]
+The same holds for $e_2$. The limit $v\in\mathcal E$ of a convergent subsequence satisfies $T_{e_1}v=T_{e_2}v=v$.
+\end{proof}
+
+\section{Reduction to the choice of a set}
+
+\begin{theorem}\label{crit}
+Let $|F_0|\le1$, let $u$ be Lipschitz with $u-F_0x$ periodic, and let $K$ be a closed periodic set, possibly empty, such that $|u(a)-u(b)|\le c|a-b|$ for all $a,b\in K$. If
+\begin{equation}\label{critineq}
+\int_{Q\setminus K}G_c(\nabla u)\dx\ge0,
+\end{equation}
+then $\int_QS_\delta(\nabla u)\dx\ge0$.
+\end{theorem}
+\begin{proof}
+If $K\ne\emptyset$, let $v$ be the map of Lemma \ref{ext}; if $K=\emptyset$, let $v=F_0x$, and note that $|F_0|\le1<c$. Put $O=Q\setminus K$.
+
+\step{Step 1.} The map $v-u$ is Lipschitz and vanishes on $K$, so $\nabla v=\nabla u$ a.e.\ on $K$. Moreover $\int_Q\det\nabla v=\det F_0=\int_Q\det\nabla u$ by periodicity. Subtracting, $\int_O\det\nabla v=\int_O\det\nabla u$. No regularity of $\partial O$ is needed.
+
+\step{Step 2.} Almost everywhere on $K$ we have $|\nabla u|=|\nabla v|\le c$, and $S_\delta(\nabla u)\ge E_1(\nabla u)=E_1(\nabla v)$ by Lemma \ref{pw}(b).
+
+\step{Step 3.} On $O$ we use, in this order, Lemma \ref{pw}(a) with Lemma \ref{lem3}(a), then \eqref{critineq} with Step 1, then Lemma \ref{lem3}(b):
+\begin{align*}
+\int_OS_\delta(\nabla u)&\ge\int_O\Bigl(\delta-\frac\delta c\det\nabla u\Bigr)+\frac\delta c\int_OG_c(\nabla u)
+\ge\int_O\Bigl(\delta-\frac\delta c\det\nabla v\Bigr)\ge\int_OE_1(\nabla v).
+\end{align*}
+Adding the two parts, $\int_QS_\delta(\nabla u)\ge\int_QE_1(\nabla v)\ge E_1(F_0)=0$, because $E_1$ is quasiconvex.
+\end{proof}
+
+From now on $c>1$ is a variable, and $|F_0|\le1$. A closed periodic set $K$ on which $u$ is $c$-Lipschitz, in the sense of Theorem \ref{crit}, is called \emph{admissible} (for $c$).
+
+\begin{lemma}\label{opt}
+Let $u$ be Lipschitz with $u-F_0x$ periodic. For every $c>1$ there is an admissible $K$ for which $\int_{Q\setminus K}G_c(\nabla u)$ is largest. Let $H(c)$ be the largest value and $f(c)=H(c)/c$. Then $\limsup_{c_n\downarrow c}f(c_n)\le f(c)$.
+\end{lemma}
+\begin{proof}
+Almost everywhere on an admissible set $x\le c$ and $|y|\le x$, so $-G_c(\nabla u)\ge0$ there. Let $K_n$ be admissible sets for which $\int_{K_n\cap Q}(-G_c)$ tends to its supremum, and let $K$ be the Hausdorff limit of a subsequence (if infinitely many $K_n$ are empty, the supremum is $0$ and $K=\emptyset$ is optimal). The Lipschitz condition passes to the limit. For $\eps>0$ and large $n$, $K_n$ lies in the $\eps$-neighbourhood $K^\eps$ of $K$, so $\int_{K_n\cap Q}(-G_c)\le\int_{K^\eps\cap Q}(-G_c)^+$. As $\eps\to0$ the right-hand side tends to $\int_{K\cap Q}(-G_c)^+=\int_{K\cap Q}(-G_c)$. Hence $K$ attains the supremum, which means that it maximises the integral over $Q\setminus K$. The last claim follows in the same way: a Hausdorff limit of optimal sets for $c_n$ is admissible for $c$, and $G_{c_n}(\nabla u)\to G_c(\nabla u)$ uniformly.
+\end{proof}
+
+By Theorem \ref{crit} it is enough to show that $H(1+\delta)\ge0$.
+
+\section{The boundary of $K$ where $|\nabla u|<c$}\label{sec:bdry}
+
+In this section $u\in C^2$ and $|D^2u|\le M$ with $M\ge1$, in the sense that $|\partial_\tau\partial_\tau(e\cdot u)|\le M$ for unit vectors $e,\tau$. Let
+\[s(p,q)=c|p-q|-|u(p)-u(q)| .\]
+A closed periodic set $K$ is admissible if and only if $s\ge0$ on $K\times K$. It is optimal, in the sense of Lemma \ref{opt}, if and only if $\int_{K\cap Q}(-G_c)$ is largest, where $-G_c=(c-x)(y+c)\ge0$ for $x\le c$. Since $u-F_0x$ is bounded and $|F_0|\le1$, there is $R$ such that $s(p,q)\ge\frac12(c-1)|p-q|$ for $|p-q|\ge R$. For $c$ in a compact subinterval of $(1,\infty)$ the same $R$ can be used.
+
+\begin{lemma}\label{max}
+There is an optimal $K$ that is maximal with respect to inclusion among the admissible sets.
+\end{lemma}
+\begin{proof}
+An optimal set exists by Lemma \ref{opt}, and every admissible set that contains it is optimal, because $-G_c\ge0$ a.e.\ on admissible sets. The closure of the union of a chain of admissible sets is admissible. Apply Zorn's lemma.
+\end{proof}
+
+In the rest of this section $K$ is as in Lemma \ref{max}. Maximality is used as follows: \emph{if $s(p,q)\ge0$ for all $q\in K$, then $p\in K$}. Indeed, $K\cup(p+\Z^2)$ is admissible, since $s(p+n,q)=s(p,q-n)\ge0$ and $s(p+n,p+m)=c|n-m|-|F_0(n-m)|\ge0$.
+
+\begin{theorem}\label{graph}
+Let $0<\beta<c$, let $x(p_0)\le c-\beta$, and let $r=\beta/(4M)$. There are $r_0\in(0,r)$ and an integer $N$, depending only on $c,M,\beta,R$, unit vectors $e_1,\dots,e_N$ and functions $g_1,\dots,g_N$ such that, with $B=B(p_0,r_0)$,
+\begin{equation}\label{epi}
+K\cap B=\bigcap_{j=1}^N\bigl\{p\in B:\ p\cdot e_j\ge g_j(p\cdot e_j^\perp)\bigr\}.
+\end{equation}
+Each $g_j$ is either identically $-\infty$ or Lipschitz with $g_j(z)+Cz^2$ convex. The Lipschitz constants and $C$ depend only on $c,M,\beta,R$.
+\end{theorem}
+\begin{proof}
+\step{Step 1: nearby points do not matter.} In $B(p_0,2r)$ we have $x\le c-\beta+2rM=c-\frac\beta2$, so any two points of this ball satisfy $s(p,q)\ge\frac\beta2|p-q|\ge0$. By maximality, a point $p\in B(p_0,r_0)$ belongs to $K$ if and only if $s(p,q)\ge0$ for all $q\in K$ with $r\le|p-q|\le R$.
+
+\step{Step 2: a family of smooth functions.} Since $-|U|=\min_{|e'|=1}(-e'\cdot U)$, we put
+\[h_{q,e'}(p)=c|p-q|-e'\cdot(u(p)-u(q)),\qquad q\in K,\ r\le|p-q|\le R,\ |e'|=1 .\]
+Then $p\in K$ if and only if all these $h_{q,e'}(p)$ are nonnegative. We take $r_0\le r/4$ and replace the condition on $q$ by $\frac34r\le|p_0-q|\le R+r$. This does not change the conclusion, and now the index set does not depend on $p$. The second derivatives of the $h_{q,e'}$ on $B(p_0,r_0)$ are bounded by $2c/r+M$, and the gradients by $2c$.
+
+\step{Step 3: monotonicity away from $q$.} Let $\tau=(p-q)/|p-q|$. Then
+\begin{equation}\label{mono}
+\tau\cdot\nabla h_{q,e'}(p)=c-e'\cdot\nabla u(p)\tau\ge c-x(p)\ge\frac\beta2 .
+\end{equation}
+Here $s(p,q)=0$ is not needed.
+
+\step{Step 4: grouping by direction.} Divide the unit circle into $N$ arcs with midpoints $e_j$. Let the $j$-th group consist of the pairs $(q,e')$ for which $(p_0-q)/|p_0-q|$ lies in the $j$-th arc. If the arcs are short and $r_0$ is small, then all $h$ in the $j$-th group satisfy $e_j\cdot\nabla h\ge\frac\beta4$ in $B$, because $|\nabla h|\le2c$ and $\tau$ changes by at most $Cr_0/r$ in $B$. To extend $h$ to the plane, let $h^{\rm lin}$ be the first-order Taylor polynomial of $h$ at $p_0$, and let $\tilde h=\chi h+(1-\chi)h^{\rm lin}$ with a cut-off function $\chi$ that equals $1$ on $B$ and lives on the scale $r_0$. Since $h-h^{\rm lin}=O(r_0^2)$ there, the gradients change by $O(r_0)$ only, and the second derivatives remain uniformly bounded. For small $r_0$ we get $e_j\cdot\nabla\tilde h\ge\frac\beta8$ and $|\nabla\tilde h|\le2c+1$ in $\R^2$. By the implicit function theorem $\{\tilde h\ge0\}=\{p\cdot e_j\ge g_h(p\cdot e_j^\perp)\}$, where the first and second derivatives of $g_h$ are bounded by constants depending only on $c,M,\beta,R$.
+
+Let $g_j=\sup_hg_h$ over the $j$-th group. If the group is empty, $g_j\equiv-\infty$. Otherwise $g_j$ is finite: since $|p_0-q|\le2R$, the numbers $h(p_0)$ are uniformly bounded, so $e_j\cdot\nabla\tilde h\ge\frac\beta8$ shows that the values $g_h(p_0\cdot e_j^\perp)$ are uniformly bounded, and by the common Lipschitz constant the $g_h$ are uniformly bounded on every bounded interval. The supremum preserves the Lipschitz constant and the convexity of $g_h+Cz^2$. Intersecting over $j$ gives \eqref{epi}.
+\end{proof}
+
+\section{The area of the removed set}\label{sec:area}
+
+For an admissible $K$ and $\eps>0$ let
+\begin{equation}\label{Reps}
+R_\eps=\{p\in K:\ \text{there is }q\in K,\ q\ne p,\ s(p,q)<\eps|p-q|\}.
+\end{equation}
+On $K\setminus R_\eps$ the map $u$ is $(c-\eps)$-Lipschitz, and $K\setminus R_\eps$ is closed, because it is defined by closed conditions.
+
+\begin{theorem}\label{area}
+Let $u\in C^2$ and let $K$ be admissible. For every $\beta>0$ there is $C_\beta$ such that for all small $\eps$
+\[|R_\eps\cap\{x\le c-\beta\}\cap Q|\le C_\beta\,\eps .\]
+The constant is uniform for $c$ in compact subintervals of $(1,\infty)$. It does not depend on $K$, which need not be maximal.
+\end{theorem}
+\begin{proof}
+For an admissible $K$ that is not maximal, \eqref{epi} need not hold, but Steps 2--4 of the proof of Theorem \ref{graph} still define the groups of functions $h$ and the functions $g_j$ from the points $q\in K$, and $h\ge0$ on $K$ gives
+\begin{equation}\label{oneside}
+p\cdot e_j\ge g_j(p\cdot e_j^\perp)\qquad\text{for }p\in K\cap B .
+\end{equation}
+This is all we need. Cover $\{x\le c-\beta\}\cap Q$ by finitely many balls of radius $r_0/2$ as in Theorem \ref{graph}; their number depends only on $r_0$. Let $\eps<\frac\beta2$ and $\eps<\frac12(c-1)$. Let $p\in R_\eps$ lie in one of the balls, and let $q$ be a corresponding point. By Step 1 of that proof, $|p-q|\ge r$, and $|p-q|\le R$ by the choice of $R$. So $h_{q,e'}(p)<\eps R$ for some $e'$. Let this function belong to the $j$-th group. As $e_j\cdot\nabla h\ge\frac\beta4$ in $B$, for small $\eps$ we reach $\{h\le0\}$ from $p$ after moving in the direction $-e_j$ by at most $4\eps R/\beta$. Hence $0\le p\cdot e_j-g_j(p\cdot e_j^\perp)\le4\eps R/\beta$. In each ball and for each $j$ such points have area at most $2r_0\cdot4\eps R/\beta$.
+\end{proof}
+
+\section{It is enough to find the sharp constant for almost every $c$}\label{sec:ae}
+
+\begin{lemma}\label{ae}
+Let $f=H/c$ be as in Lemma \ref{opt}. Suppose that on every compact interval $[c_1,c_2]\subset(1,\infty)$
+\begin{itemize}
+\item[{\rm(A)}] there are $A$ and $\eps_0$ with $f(c-\eps)\ge f(c)-A\eps$ whenever $0<\eps<\eps_0$ and $c_1\le c-\eps<c\le c_2$;
+\item[{\rm(B)}] for almost every $c$, $\limsup_{\eps\to0+}(f(c-\eps)-f(c))/\eps\ge0$.
+\end{itemize}
+Then $f$ is nonincreasing, and $H(c)\ge0$ for all $c>1$.
+\end{lemma}
+\begin{proof}
+Let $\phi(c)=f(c)-Ac$. By (A), $\phi$ is nonincreasing on $[c_1,c_2]$. So it is differentiable almost everywhere, $\phi(c_1)-\phi(c_2)\ge-\int_{c_1}^{c_2}\phi'$, and therefore
+\[f(c_1)-f(c_2)\ge-\int_{c_1}^{c_2}(\phi'+A)=-\int_{c_1}^{c_2}f' .\]
+By (B), $-f'(c)\ge0$ wherever $f$ is differentiable. Hence $f(c_1)\ge f(c_2)$. For $c_2\ge\Lip(u)$ the set $K=\R^2$ is admissible, so $H(c_2)\ge0$.
+\end{proof}
+
+\begin{lemma}\label{countable}
+Let $u\in C^2$. Suppose there is a countable set $\mathcal Z\subset(1,\infty)$ such that every $c_0\in(1,\infty)\setminus\mathcal Z$ has an open neighbourhood $I$ for which {\rm(A)} holds on compact subintervals of $I$ and {\rm(B)} holds for almost every $c\in I$. Then the conclusion of Lemma \ref{ae} holds.
+\end{lemma}
+\begin{proof}
+The proof of Lemma \ref{ae}, applied on $I$, shows that $f$ is nonincreasing on $I$. In addition, for \emph{every} $c>1$ we have
+\begin{equation}\label{sided}
+\limsup_{c'\downarrow c}f(c')\le f(c),\qquad\liminf_{c'\uparrow c}f(c')\ge f(c).
+\end{equation}
+The first inequality is Lemma \ref{opt}. For the second one, let $K$ be optimal for $c$. As $\eps\to0$ the sets $R_\eps$ decrease, and their intersection has measure zero in $\{x<c\}$ by Theorem \ref{area}, while $G_c=0$ on $\{x=c\}$. So the cost $\int_{R_\eps\cap Q}(-G_c)$ of removing $R_\eps$ tends to zero, and $K\setminus R_\eps$ is admissible for $c-\eps$.
+
+Suppose that $f(a)<f(b)$ for some $a<b$. For $\eta\in(f(a),f(b))$ let $s_\eta$ be the infimum of all $s\in[a,b)$ such that $f>\eta$ on $(s,b]$. Such $s$ exist by the second inequality in \eqref{sided} at $b$. If $f(s_\eta)>\eta$, then $s_\eta>a$, and the same inequality at $s_\eta$ shows that $s_\eta$ could be made smaller, a contradiction. So $f(s_\eta)\le\eta$. Since $f>\eta$ to the right of $s_\eta$, the first inequality in \eqref{sided} gives $f(s_\eta)\ge\eta$. Thus $f(s_\eta)=\eta$. If $s_\eta\notin\mathcal Z$, then $f$ is nonincreasing near $s_\eta$, hence $f\le\eta$ to the right of $s_\eta$, a contradiction. So $s_\eta\in\mathcal Z$. The map $\eta\mapsto s_\eta$ is injective because $f(s_\eta)=\eta$. This is impossible, since $(f(a),f(b))$ is uncountable. Hence $f$ is nonincreasing, and we conclude as in Lemma \ref{ae}.
+\end{proof}
+
+\section{The layer where $|\nabla u|$ is close to $c$}\label{sec:layer}
+
+Let $K$ be admissible and let $K_1=K\cap\{x\le c\}$. Since $x\le c$ a.e.\ on $K$, replacing $K$ by $K_1$ changes no integral, and $K_1$ is again admissible. In this section $R_\eps$ is defined by \eqref{Reps} with $K_1$ in place of $K$. We only use that $K_1$ is admissible and that $x\le c$ everywhere on $K_1$; maximality is not used. Let $u\in C^3$ and let $I\subset(1,\infty)$ be a compact interval. We assume the following, with constants that are uniform for $c\in I$. Put $\Gamma=\{x=c\}$.
+\begin{itemize}
+\item[(N1)] Near $\Gamma$ we have $x-|y|\ge g_0>0$. Hence $x$ is of class $C^2$ there.
+\item[(N2)] Near $\Gamma$ we have $|\nabla x|\ge m>0$.
+\item[(N3)] Let $\tau_0$ and $t'_0$ be unit right and left singular vectors of $\nabla u$ for the singular value $x$, so that $\nabla u\,\tau_0=x\,t'_0$, let $n_\Gamma$ be the unit normal of $\Gamma$, and let $\alpha=|\tau_0\cdot n_\Gamma|$. For some $k\in(0,1]$, the part of $\Gamma\cap Q$ where $\alpha\le\lambda$ has length at most $C\lambda^k$ for all $\lambda>0$.
+\end{itemize}
+
+\begin{theorem}\label{layer}
+Under {\rm(N1)--(N3)} there is $A$ with $\int_{R_\eps\cap Q}(-G_c(\nabla u))\dx\le A\eps$ for all $c\in I$ and all small $\eps$. Consequently {\rm(A)} of Lemma \ref{ae} holds on $I$.
+\end{theorem}
+
+The proof takes the rest of this section.
+
+\paragraph{Notation.} Let $p\in R_\eps$, and let $q\in K_1$ be any point with $q\ne p$ and $s(p,q)<\eps|p-q|$. We call $q$ a \emph{partner} of $p$. Put
+\[L=|p-q|\le R,\qquad\tau=\frac{p-q}L,\qquad t'=\frac{u(p)-u(q)}{|u(p)-u(q)|},\]
+\[h(p')=c|p'-q|-t'\cdot(u(p')-u(q)),\qquad g(r)=c-t'\cdot\nabla u(p-r\tau)\tau .\]
+Then
+\begin{equation}\label{near0}
+h\ge0\text{ on }K_1,\qquad h(p)=\int_0^Lg\,dr<\eps L,\qquad g(0)\ge c-x(p)\ge0,\qquad g(L)\ge0 .
+\end{equation}
+The last inequality holds because $q\in K_1$ and so $x(q)\le c$. Let $\gamma=g(0)$ and $b=c-x(p)$, so $b\le\gamma$. Since $y\le x\le c$, we have $-G_c\le2cb$.
+
+\paragraph{Order of the constants.} The letter $C$ denotes constants that depend only on $u$ and $I$. We choose, one after the other,
+\[\eta\text{ small}\ \to\ \Lambda\text{ large}\ \to\ \omega,\omega_2\text{ small}\ \to\ C_0\text{ large}\ \to\ \gamma_0\text{ small}\ \to\ \eps\to0 ,\]
+each depending only on those before it. The generic $C$ does not depend on them; if a constant does, this is indicated by a subscript or stated.
+
+We sort $\gamma$ and $b$ into dyadic classes, $\gamma\in(2^{-i-1},2^{-i}]$ and $b\in(2^{-j-1},2^{-j}]$. We say that $p$ belongs to a class if there \emph{exists} a partner $q$ whose data lie in it. A point can belong to several classes, which only makes our estimates larger. These sets of points are Borel sets. Indeed, for $q\ne p$ the quantities $L$, $s$ and $x(p)$ are continuous in $(p,q)$; if $s<\eps L$ then $u(p)\ne u(q)$, and $\tau$, $t'$, $\gamma$ are continuous as well. The conditions $p,q\in K_1$ are closed, $q\ne p$ and $s<\eps L$ are open, and the others say that some of these functions lie in half-open intervals or arcs. So the set of pairs with $p\in Q$, $|p-q|\le R$ that satisfy them is a countable union of compact sets, and so is its projection to $p$. The same argument applies to $R_\eps$, to the sets in part (d), and to the sets of points $\sigma$ that are hit in part (e).
+
+\subsection*{(a) Three easy cases}
+\begin{itemize}
+\item \emph{$b\le C_0\sqrt\eps$.} By (N2) these points have area at most $CC_0\sqrt\eps$, so the cost is at most $CC_0^2\eps$.
+\item \emph{$\gamma\ge\gamma_0$.} As $|g'|\le C$, for $L\le\gamma_0/C$ we would have $\int_0^Lg\ge\frac12\gamma L>\eps L$, which contradicts \eqref{near0}. So $L\ge\gamma_0/C$, the second derivatives of $h$ near $p$ are bounded by $C/\gamma_0$, and $\tau\cdot\nabla h(p)=\gamma\ge\gamma_0$. As in Theorem \ref{area}, the area of these points is at most $C_{\gamma_0}\eps$.
+\item From now on $\gamma<\gamma_0$ and $\gamma\ge b\ge C_0\sqrt\eps$. In particular $\eps\le\gamma/4$ for small $\eps$.
+\end{itemize}
+
+\subsection*{(b) Pointwise facts}
+\begin{itemize}
+\item[(b1)] $L\ge c'\sqrt\gamma$. Since $g''$ is bounded, $g(0)=\gamma$ and $g(L)\ge0$, we have $g(r)\ge\gamma(1-r/L)-CL^2$. So $\eps L>\frac12\gamma L-CL^3$, and $CL^2\ge\frac14\gamma$.
+\item[(b2)] The angles between $\tau$ and $\pm\tau_0(p)$ and between $t'$ and $\pm t'_0(p)$ are at most $C\sqrt\gamma$, with the same sign in both cases. This follows from $t'\cdot\nabla u(p)\tau=c-\gamma$, since the singular values of $\nabla u(p)$ are $x\le c$ and $|y|\le x-g_0$.
+\item[(b3)] $\tau\cdot\nabla h(p)=\gamma$, and the component of $\nabla h(p)=c\tau-\nabla u(p)^Tt'$ orthogonal to $\tau$ is at most $C\sqrt\gamma$. So $|\nabla h(p)|\le C\sqrt\gamma$.
+\item[(b4)] If $|p'-q|\ge L/2$ and $\tau_{p'}=(p'-q)/|p'-q|$, then
+\[D^2h(p')=\frac c{|p'-q|}(I-\tau_{p'}\otimes\tau_{p'})-t'\cdot D^2u(p').\]
+The first term is at most $2c/L$ and acts only on directions orthogonal to $\tau_{p'}$. The second term is bounded by $M$.
+\end{itemize}
+
+\subsection*{(c) Thickness on each line}
+We divide the unit circle into arcs of length $\eta\sqrt\gamma$, with one fixed division for each dyadic class of $\gamma$, and denote by $e$ the midpoint of an arc. The points for which $\tau$ lies in the arc of $e$ form the class $(\gamma,e)$. By (b2) only $C/\eta$ of the directions $e$ occur near a given point.
+
+Let $p$ be in the class $(\gamma,e)$ and $|p'-p|\le\eta\gamma$. By (b3), $e\cdot\nabla h(p)\ge\gamma(1-C\eta)$. Between $p$ and $p'$, $e\cdot\nabla h$ changes, by (b4), by at most $\frac CL\cdot C\eta\sqrt\gamma\cdot\eta\gamma\le C\eta^2\gamma$ because of the first term (the component of $e$ orthogonal to $\tau_{p'}$ is at most $C\eta\sqrt\gamma$, and we use (b1)) and by at most $M\eta\gamma$ because of the second term. For small $\eta$ it follows that
+\begin{equation}\label{ball}
+e\cdot\nabla h\ge\frac\gamma4\qquad\text{for }|p'-p|\le\eta\gamma .
+\end{equation}
+So $h<0$ after a step of length $4\eps R/\gamma$ in the direction $-e$, and we have left $K_1$. This step is admissible, since $4\eps R/\gamma\le4\sqrt\eps R/C_0\le\eta\gamma$ if $C_0^2\ge4R/\eta$. We have shown: \emph{on a line with direction $e$, in each segment of length $\eta\gamma$, the points of the class $(\gamma,e)$ lie in an interval of length $C\eps/\gamma$.} In a ball of radius $\eta\gamma$ these points have area at most $C\eps$.
+
+\subsection*{(d) Nearly tangential points: $\alpha\le\Lambda\sqrt\gamma$ at the nearest point of $\Gamma$}
+A point of class $\gamma$ satisfies $b\le\gamma$, so by (N2) its distance to $\Gamma$ is at most $C\gamma$. Since $\alpha$ is Lipschitz along $\Gamma$, the $\gamma$-neighbourhood in $\Gamma$ of $\{\alpha\le\Lambda\sqrt\gamma\}$ is contained in $\{\alpha\le C\Lambda\sqrt\gamma\}$, whose length is at most $C(\Lambda\sqrt\gamma)^k$ by (N3). A maximal set of points in $\{\alpha\le\Lambda\sqrt\gamma\}$ with mutual distance at least $\gamma$ gives a covering of these points $p$ by at most $C_{\eta,\Lambda}\gamma^{k/2-1}$ balls of radius $\eta\gamma$. By (c), the cost is at most
+\[2c\gamma\cdot C\eps\cdot C_{\eta,\Lambda}\gamma^{k/2-1}=C_{\eta,\Lambda}\,\eps\,\gamma^{k/2},\]
+which is summable over dyadic $\gamma$.
+
+\subsection*{(e) Transversal points: $\alpha\ge\Lambda\sqrt\gamma$}
+\step{(e1) Coordinates.} Let $\psi=|\tau_0\cdot\nabla x|$, so $m\alpha\le\psi\le C\alpha$. The line through a point $p$ of class $(\gamma,e)$ with direction $\pm e$ meets $\Gamma$ at a point $\sigma$ at a distance $d$ from $p$. The angle between $e$ and $\tau_0$ is at most $C(\sqrt\gamma+d)$, which is a small multiple of $\alpha$. So the rate of change of $c-x$ along the line is $\psi(\sigma)$ up to a factor close to $1$, and
+\begin{equation}\label{bd}
+b=\psi d\,(1+\text{small}),\qquad d\le\frac{C\sqrt\gamma}\Lambda,\qquad d\le\frac{C\alpha}{\Lambda^2}.
+\end{equation}
+For the last two bounds we used $b\le\gamma\le\alpha\sqrt\gamma/\Lambda$ and $\psi\ge m\alpha$. Here and below ``small'' refers to quantities that tend to zero as $\Lambda\to\infty$ and $\gamma_0\to0$.
+
+\step{(e2) The cost of one class.} Fix the dyadic classes of $\gamma$ and $b$ and the direction $e$. We use the intersection point $\sigma$ with $\Gamma$ as a parameter for the lines; the area element is at most $2\alpha\,d\sigma\,dd$. By \eqref{bd}, the points of the class on one line lie in a segment of length $Cb/\alpha$, which we divide into $C(1+b/(\eta\gamma\alpha))$ segments of length at most $\eta\gamma$. By (c) the cost is at most
+\begin{equation}\label{class}
+\int\frac{C\eps}\gamma\Bigl(1+\frac b{\eta\alpha\gamma}\Bigr)\cdot2cb\cdot\alpha\,d\sigma\le C_\eta\,\eps\int\frac b\gamma\Bigl(\alpha+\frac b\gamma\Bigr)d\sigma\le C_\eta\,\eps\int a\,d\sigma,\qquad a=\frac b\gamma\le1 .
+\end{equation}
+The integral is only over the points $\sigma$ that are \emph{hit}, that is, for which the line through $\sigma$ with direction $e$ contains a point of the class. For each $\sigma$ and $\gamma$ only a bounded number (depending on $\eta$) of directions $e$ occur.
+
+It is therefore enough to show that \emph{for each $\sigma$ the sum of $a$ over all dyadic classes $(\gamma,b)$ that hit $\sigma$ is bounded.} For fixed $b$ the values of $a$ for different $\gamma$ are dominated by a geometric series, so for each $b$ we only have to consider the largest one, which we denote by $a_b$. We treat separately the points for which $-\tau$ points towards $\sigma$ (``towards $\Gamma$'') and those for which it points away from $\sigma$ (``away from $\Gamma$'').
+
+Let $p$ and $p'$ be two points of the same kind that hit the same $\sigma$, with data $(\gamma,b,d,e,\tau,h,q,L)$ and the same letters with a prime, and let $d'\le\omega d$. By \eqref{bd}, $b'/b$ and $d'/d$ are comparable. The directions satisfy $|e-e'|\le C(\sqrt\gamma+\sqrt{\gamma'}+d)\le C(\sqrt\gamma+\sqrt{\gamma'})$ by \eqref{bd}. Since $\tau$ and $\tau'$ differ from $e$ and $e'$ by at most $\eta\sqrt\gamma$ and $\eta\sqrt{\gamma'}$, the same bound holds for the difference of any two of the four directions. The constants $C$ below do not depend on $\eta$.
+
+\step{(e3) Towards $\Gamma$.} Now $p=\sigma+de$ and $p'=\sigma+d'e'$. We go from $p$ along the chord, in the direction $-\tau$, by the distance $D=d-d'$ to the point $\tilde p=p-D\tau$. By \eqref{bd} and (b1), $d\le L/4$ if $\Lambda$ is large, so $\tilde p$ lies on the segment $[q,p]$ and we stay at a distance at least $L/2$ from $q$.
+
+\emph{Decrease of $h$.} Let $\mu(r)=t'\cdot\nabla u(p-r\tau)\tau=c-g(r)$, so that $h(p)-h(\tilde p)=\int_0^D(c-\mu)\,dr$. We have $\mu(0)=c-\gamma$. The point $p-d\tau$ is at a distance $d|e-\tau|\le\eta d\sqrt\gamma$ from $\sigma\in\Gamma$, so $\mu(d)\le x(p-d\tau)\le c+C\eta d\sqrt\gamma\le c+\frac\gamma8$. The second derivative of $\mu$ is bounded, and $Cd^2\le\frac\gamma{16}$ by \eqref{bd} if $\Lambda$ is large. Comparing with the linear interpolation,
+\begin{equation}\label{drop}
+\mu(r)\le c-\gamma+\frac98\gamma\frac rd+\frac\gamma{16}\quad(0\le r\le d),\qquad h(p)-h(\tilde p)\ge D\Bigl(\gamma-\frac9{16}\gamma-\frac1{16}\gamma\Bigr)=\frac38\gamma D .
+\end{equation}
+With $\omega\le\frac12$ we have $D\ge\frac d2$ and $h(\tilde p)\le\eps R-\frac3{16}\gamma d$.
+
+\emph{Sideways step to $p'$.} Since $p'-\tilde p=d'(e'-\tau)+d(\tau-e)$, we have $\Delta:=|p'-\tilde p|\le Cd'(\sqrt\gamma+\sqrt{\gamma'})+\eta d\sqrt\gamma$. Along $\tau$ the first term in (b4) does not act, so by (b3) $|\nabla h(\tilde p)|\le C\sqrt\gamma+Md\le C\sqrt\gamma$. If $\Delta\le L/4$, then (b4) and (b1) give
+\begin{equation}\label{shift}
+|h(p')-h(\tilde p)|\le C\sqrt\gamma\,\Delta+\frac C{\sqrt\gamma}\Delta^2 .
+\end{equation}
+Suppose that $\gamma'\le\omega_2\gamma(d/d')^2$, that is, $d'\sqrt{\gamma'}\le\sqrt{\omega_2}\,d\sqrt\gamma$. Then $\Delta\le C(\omega+\sqrt{\omega_2}+\eta)d\sqrt\gamma$, so $\Delta\le L/4$, and the right-hand side of \eqref{shift} is at most $C(\omega+\sqrt{\omega_2}+\eta)\gamma d$, where we used $d\le\sqrt\gamma$ in the second term. If $\eta,\omega,\omega_2$ are small, this is at most $\frac1{16}\gamma d$, and $h(p')\le\eps R-\frac18\gamma d$. Since $p'\in K_1$, $h(p')\ge0$, so $\gamma d\le8\eps R$. But $\gamma\ge b$ and $d\ge c'b$ by \eqref{bd}, so $\gamma d\ge c'b^2\ge c'C_0^2\eps$, which is a contradiction if $C_0$ is large.
+
+\emph{Conclusion.} If $d'\le\omega d$, then $\gamma'>\omega_2\gamma(d/d')^2$, and hence $a'=b'/\gamma'\le\frac C{\omega_2}a(d'/d)^3$. Let $p$ belong to the class with the largest $b$ among those that hit $\sigma$. The classes with $d'\le\omega d$ satisfy $a_{b'}\le C_{\omega_2}(b'/b)^3$, which is summable. There are at most $C\log(1/\omega)$ other values of $b'$, each with $a_{b'}\le1$.
+
+\step{(e4) Away from $\Gamma$.} Now $p=\sigma-de$ and $p'=\sigma-d'e'$, and we use the function $h'$ of the point $p'$, which is closer to $\Gamma$, to test $p$.
+
+\emph{First, $L'\ge c_2\alpha$.} Let $g'$ be the function $g$ of $p'$. In the direction $-\tau'$ we move away from $\Gamma$, and the derivative of $g'$ is $t''\cdot D^2u[\tau',\tau']$, where $t''$ is the vector $t'$ of $p'$. It equals $\psi+O(\sqrt{\gamma'}+d'+r)$, so it is positive for $r\le c_2\alpha$. If $L'\le c_2\alpha$, then $\int_0^{L'}g'\ge\gamma'L'>\eps L'$, which contradicts \eqref{near0}. By \eqref{bd}, $d\le L'/8$ if $\Lambda$ is large.
+
+\emph{Decrease of $h'$.} We go from $p'$ along the chord, in the direction $-\tau'$, by $D=d-d'$ to $\tilde p'$. At the point $p'-r\tau'$ we have $\tau'\cdot\nabla h'\ge c-x$, and this point is at a distance at most $\eta d\sqrt{\gamma'}\le\eta\alpha d/\Lambda$ from $\sigma-(d'+r)e'$. So $c-x\ge\psi(d'+r)(1-\text{small})-C\eta\alpha d/\Lambda$ there. We integrate and use $d'\le\frac d2$, $\psi\ge m\alpha$ and that $\Lambda$ is large:
+\begin{equation}\label{away}
+h'(\tilde p')\le\eps R-c_3\alpha d^2 .
+\end{equation}
+\emph{Sideways step to $p$.} Since $p-\tilde p'=d(\tau'-e)+d'(e'-\tau')$, we have $\Delta\le Cd(\sqrt\gamma+\sqrt{\gamma'})$. As in (e3), $|\nabla h'(\tilde p')|\le C(\sqrt{\gamma'}+d)$. So $h'$ changes by at most
+\[Cd(\sqrt\gamma+\sqrt{\gamma'})(\sqrt{\gamma'}+d)+\frac C\alpha d^2(\gamma+\gamma').\]
+As $\sqrt\gamma,\sqrt{\gamma'}\le\alpha/\Lambda$, all terms except $Cd(\sqrt{\gamma\gamma'}+\gamma')$ are at most $C\alpha d^2/\Lambda$. Moreover, by \eqref{bd}, $\alpha d^2\ge c'b^2/\alpha\ge c'C_0^2\eps$, so $\eps R\le\frac14c_3\alpha d^2$ if $C_0$ is large. Since $p\in K_1$, $h'(p)\ge0$, and we obtain
+\[\frac{c_3}2\alpha d^2\le Cd(\sqrt{\gamma\gamma'}+\gamma'),\qquad\text{hence}\qquad\sqrt{\gamma\gamma'}+\gamma'\ge c'\alpha d\ge c'b .\]
+If the first term is at least $\frac12c'b$, then $\gamma\gamma'\ge c''b^2$. If the second term is at least $\frac12c'b$, then $\gamma\ge b$ gives $\gamma\gamma'\ge c''b^2$ as well. So
+\begin{equation}\label{aa}
+aa'=\frac{bb'}{\gamma\gamma'}\le C\frac{b'}b\qquad\text{if }b'\le c'\omega b .
+\end{equation}
+\emph{Summation.} Let $b>b'$ be such that $a_b$ and $a_{b'}$ both lie in $(2^{-j-1},2^{-j}]$. By \eqref{aa}, either $b'\ge c'\omega b$ or $b/b'\le C4^{j+1}$. So there are at most $2j+C_\omega$ such dyadic values of $b$, and $\sum_ba_b\le\sum_j2^{-j}(2j+C_\omega)<\infty$.
+
+\step{End of the proof of Theorem \ref{layer}.} Parts (a)--(e) give the estimate. For (A), let $K$ be optimal for $c$ and use $K_1\setminus R_\eps$ as a candidate for $c-\eps$. As $|G_{c-\eps}-G_c|\le C\eps$, we get $H(c-\eps)\ge H(c)-C\eps$, and since $H$ is bounded on $I$, (A) follows.\hfill$\square$
+
+\begin{remark}\label{persigma}
+Part (e) proves more. For a measurable set $A\subset\Gamma$, the points treated in (e) that hit $A$ have total cost at most $C\eps|A|$, where $|A|$ is the length. This is used in Section \ref{sec:near}.
+\end{remark}
+
+\section{Maps in general position}\label{sec:generic}
+
+Let $\mathcal W$ be the space of functions with values in $\R^2$ spanned by all products of at most three factors, repetitions allowed, from $1,\cos2\pi x_i,\sin2\pi x_i$ $(i=1,2)$, with coefficients in $\R^2$. It is a finite-dimensional space of periodic trigonometric polynomials.
+
+\begin{lemma}\label{generic}
+Let $u\in C^\infty$ with $u-F_0x$ periodic. For almost every $w\in\mathcal W$ there is a countable set $\mathcal Z_w$ such that every $c_0>1$ with $c_0\notin\mathcal Z_w$ has a neighbourhood $I$ on which $u+w$ satisfies {\rm(N1)--(N3)}, with $k=1$.
+\end{lemma}
+
+In particular we can take $w_n\to0$. Then $u+w_n\to u$ in $C^1$, and $F_0$ does not change. The idea of the proof is that (N1)--(N3) can fail only because of three types of bad points, and each type is described by \emph{two} equations for a point in the plane. For a generic $w$ the solutions are isolated, hence countable, and $\mathcal Z_w$ is the set of the values of $x$ at bad points.
+
+\begin{lemma}\label{gen1}
+Let $\mathcal O\subset\R^2\times\R^n$ be open, and let $\Psi:\mathcal O\to\R^2$ be a $C^1$ map such that $D\Psi(p,w)$ is surjective at every zero $(p,w)$ of $\Psi$. Then for almost every $w$ the set $\{p:(p,w)\in\mathcal O,\ \Psi(p,w)=0\}$ is countable.
+\end{lemma}
+\begin{proof}
+By the implicit function theorem $\mathcal M=\{\Psi=0\}$ is an $n$-dimensional $C^1$ manifold with a countable base. The projection $\pi:\mathcal M\to\R^n$, $\pi(p,w)=w$, is a $C^1$ map between manifolds of the same dimension, and by Sard's theorem almost every $w$ is a regular value. For such $w$ and $(p,w)\in\mathcal M$ the differential $d\pi$ is an isomorphism, so $\pi$ is injective near $(p,w)$, which means that $p$ is isolated in $\{\Psi(\cdot,w)=0\}$. A set all of whose points are isolated is countable.
+\end{proof}
+
+\begin{lemma}\label{gen2}
+Let $p,v,v',t\in\R^2$. There are $w_1,w_2,w_3\in\mathcal W$ such that for all $h,k,l\in\R^2$:
+\begin{itemize}
+\item $Dw_1(p)h=(v\cdot h)\,t$;
+\item $Dw_2(p)=0$ and $D^2w_2(p)[h,k]=\bigl((v\cdot h)(v'\cdot k)+(v'\cdot h)(v\cdot k)\bigr)t$;
+\item $Dw_3(p)=0$, $D^2w_3(p)=0$ and $D^3w_3(p)[h,k,l]=6(v\cdot h)(v\cdot k)(v\cdot l)\,t$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $\lambda_v(x)=\frac1{2\pi}\sum_iv_i\sin2\pi(x_i-p_i)$. Then $\lambda_v(p)=0$ and $\nabla\lambda_v(p)=v$. Take $w_1=\lambda_vt$, $w_2=\lambda_v\lambda_{v'}t$ and $w_3=\lambda_v^3t$. By the addition formulas they belong to $\mathcal W$. By the product rule every term that still contains a factor $\lambda(p)$ vanishes.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{generic}]
+Write $u_w=u+w$. In this proof $x$, $y$, $a_\pm$, $\tau_0$, $t'_0$ refer to $u_w$. Note that $x-|y|=2\min(|a_+|,|a_-|)$. On $\{|y|<x\}$, $x$ is a $C^\infty$ function of $\nabla u_w$, and so are $\tau_0$ and $t'_0$ up to a common sign. Moreover
+\begin{equation}\label{dx}
+\partial_hx=t'_0\cdot D^2u_w[h,\tau_0].
+\end{equation}
+Let $\Psi_0=\tau_0\cdot\nabla x=t'_0\cdot D^2u_w[\tau_0,\tau_0]$.
+
+\step{First type: $a_+=0$ or $a_-=0$, that is, $|y|=x$.} Here $a_\pm$ are surjective linear functions of $\nabla u_w$ with values in a two-dimensional space. By means of $w_1$ we can change $\nabla u_w(p)$ in every direction $t\otimes v$. So the total derivative of $(p,w)\mapsto a_\pm$ is surjective everywhere.
+
+\step{Second type: $|y|<x$ and $\nabla x=0$.} When $w$ is changed in a direction $w_2$, $\nabla u_w(p)$ and hence $\tau_0,t'_0$ do not change. With $t=t'_0$, $v=\tau_0$ and $v'=\xi-\frac12(\xi\cdot\tau_0)\tau_0$, \eqref{dx} shows that the rate of change of $\partial_hx$ is
+\[(\tau_0\cdot h)(v'\cdot\tau_0)+v'\cdot h=h\cdot\bigl(v'+(v'\cdot\tau_0)\tau_0\bigr)=h\cdot\xi .\]
+Since $\xi\in\R^2$ is arbitrary, the total derivative of $(p,w)\mapsto\nabla x$ is surjective.
+
+\step{Third type: $|y|<x$, $\Psi_0=0$ and $\partial_{\tau_0}\Psi_0=0$.} If the sign of $\tau_0$ is changed, together with that of $t'_0$, then $\Psi_0$ changes its sign and $\partial_{\tau_0}\Psi_0$ does not change. So the condition does not depend on the sign. Cover $\{|y|<x\}$ by countably many open sets on which $\tau_0$ can be chosen smoothly, and consider $(p,w)\mapsto(\Psi_0,\partial_{\tau_0}\Psi_0)$.
+\begin{itemize}
+\item In the direction $w_2$ with $v=v'=\tau_0$, $t=t'_0$, the rate of change of $\Psi_0$ is $2$.
+\item In the direction $w_3$ with $v=\tau_0$, $t=t'_0$, neither $\nabla u_w(p)$ nor $D^2u_w(p)$ changes, so $\Psi_0$ does not change. Since $\partial_{\tau_0}\Psi_0$ is the sum of $t'_0\cdot D^3u_w[\tau_0,\tau_0,\tau_0]$ and terms that depend only on $\nabla u_w$ and $D^2u_w$, its rate of change is $6$.
+\end{itemize}
+The two directions give an invertible triangular matrix, so the total derivative is surjective.
+
+By Lemma \ref{gen1}, for almost every $w$ there are only countably many bad points of each type. Fix such a $w$ and let $\mathcal Z_w$ be the set of the values of $x$ at all bad points. It is countable.
+
+Let $c_0>1$, $c_0\notin\mathcal Z_w$. There are no bad points on $\{x=c_0\}$. By periodicity and compactness $x-|y|$ and $|\nabla x|$ are bounded below by positive constants in a neighbourhood of $\{x=c_0\}$. This gives (N1) and (N2) for $c$ near $c_0$.
+
+For (N3) note that $\alpha=|\Psi_0|/|\nabla x|$, and let $p_0\in\{x=c_0\}$. If $\Psi_0(p_0)\ne0$, then $\alpha$ is bounded below near $p_0$. If $\Psi_0(p_0)=0$, then $\tau_0\cdot\nabla x=0$, so $\tau_0$ is tangent to the curve at $p_0$, and $\partial_{\tau_0}\Psi_0(p_0)\ne0$. We use coordinates $(c,\theta)$ near $p_0$, where $\theta$ is the arc length along $\{x=c\}$, and take a coordinate rectangle as neighbourhood, so that each curve $\{x=c\}$ is connected in it. Near $p_0$ we have $|\partial_\theta\Psi_0|\ge m'>0$, so on each of these curves the set $\{|\Psi_0|\le\mu\}$ has length at most $2\mu/m'$. Finitely many such neighbourhoods cover $\{x=c_0\}$ modulo periods. So for $c$ near $c_0$ the set $\{\alpha\le\lambda\}$ has length at most $C\lambda$, uniformly in $c$. If $\lambda$ is not small, this holds because the total length is bounded.
+\end{proof}
+
+\section{The sharp estimate: set-up}\label{sec:setup}
+
+We call $u\in C^\infty$ (with $u-F_0x$ periodic) \emph{generic} if there is a countable set $\mathcal Z$ such that every $c>1$ with $c\notin\mathcal Z$ has a neighbourhood on which (N1)--(N3) hold. In Sections \ref{sec:setup}--\ref{sec:near} we fix a generic $u$ with $|F_0|<1$, a number $c>1$, $c\notin\mathcal Z$, and an optimal set $K$ for $c$. As before $K_1=K\cap\{x\le c\}$, and
+\[O=Q\setminus K_1,\qquad\Gamma=\{x=c\}.\]
+By (N2) $\Gamma$ is a $C^2$ curve, and it has area zero. If $K_1=\emptyset$, there is nothing to remove and all costs below are zero; we then take $v=F_0x$. Otherwise let $v$ be a periodic $c$-Lipschitz extension of $u|_{K_1}$ as in Lemma \ref{ext}. For $q\in K_1$ and $p\neq q$ with $u(p)\ne u(q)$ we write, as in Section \ref{sec:layer},
+\[\tau=\frac{p-q}{|p-q|},\quad t'=\frac{u(p)-u(q)}{|u(p)-u(q)|},\quad h_q(p')=c|p'-q|-t'\cdot(u(p')-u(q)),\quad\gamma=\tau\cdot\nabla h_q(p)\ge c-x(p).\]
+Here $\tau$ and $t'$ belong to the pair $(p,q)$ and are kept fixed when $p'$ varies. We have $h_q\ge0$ on $K_1$. A pair $p\ne q$ in $K_1$ with $s(p,q)=0$, and also the segment $[p,q]$, is called \emph{taut}, and $q$ is then a \emph{taut partner} of $p$.
+
+Fix $\xi\in(0,\frac12)$ and let
+\begin{align*}
+K_a&=\{p\in K_1:\ s(p,q)\ge(\tfrac12+\xi)\eps|p-q|\text{ for all }q\in K_1\},\\
+K_b&=\{p\in K_a:\ s(p,q)\ge\eps|p-q|\text{ for all }q\in K_a\}.
+\end{align*}
+Both sets are closed, $K_b$ is admissible for $c-\eps$, and $K_1\setminus K_b\subset R_\eps$. Removing points in two steps is what makes the coefficient $\frac12$ possible: when a taut segment is loosened, each of its two ends gives up only half. Since $G_{c-\eps}=G_c+\eps(2c-2\rho)-\eps^2$ and $2c-2\rho\ge0$ on $K_1$,
+\[H(c-\eps)\ge\int_{Q\setminus K_b}G_{c-\eps}\ge\int_OG_c-\int_{(K_1\setminus K_b)\cap Q}(-G_c)+\eps\int_O(2c-2\rho)-\eps^2 .\]
+Here the argument of all functions is $\nabla u$. By \eqref{G}, $2c-2\rho=c+\frac1c\det\nabla u-\frac1cG_c$, and $\int_O\det\nabla u=\int_O\det\nabla v$ as in the proof of Theorem \ref{crit}. Therefore
+\begin{equation}\label{hdrop}
+H(c-\eps)\ge H(c)-\eps\frac{H(c)}c+\eps\int_O\Bigl(c+\frac{\det\nabla v}c\Bigr)-\int_{(K_1\setminus K_b)\cap Q}(-G_c(\nabla u))-\eps^2 .
+\end{equation}
+
+\begin{theorem}\label{costgain}
+$\displaystyle\limsup_{\eps\to0}\frac1\eps\int_{(K_1\setminus K_b)\cap Q}(-G_c(\nabla u))\dx\le(1+2\xi)\int_O\Bigl(c+\frac{\det\nabla v}c\Bigr)dx .$
+\end{theorem}
+
+The integral on the right is the gain. It is estimated from below in Section \ref{sec:gain}. The cost on the left is estimated away from $\Gamma$ in Section \ref{sec:far} and near $\Gamma$ in Section \ref{sec:near}. The optimality of $K$ is not used in these estimates.
+
+\section{The gain along taut segments}\label{sec:gain}
+
+On a taut segment $v$ is $c$ times an isometry, because $v$ is $c$-Lipschitz. If two taut segments on the same line overlap in a segment of positive length, then their union is taut, because its end points lie in $K_1$. (This is not so if they only share an end point, since $v$ may fold there.) Hence every taut segment is contained in a \emph{maximal} taut segment. All lengths are at most $R$.
+
+\begin{lemma}[crossing]\label{cross}
+Let two taut segments that do not lie on one line meet at a point $z$ that is an interior point of at least one of them. Then $v$ is $c$ times an affine isometry on their convex hull. Every such convex set is contained in a maximal convex set on which $v$ is $c$ times an affine isometry; we call these maximal sets \emph{blocks}. Different blocks have disjoint interiors, so there are at most countably many.
+\end{lemma}
+\begin{proof}
+Let $z$ be an interior point of $I_1$, and let $J$ be the part of $I_2$ on one side of $z$. The map $v$ is $c$ times an isometry on each segment, and it is $c$-Lipschitz. So the angle between the images of $J$ and of each half of $I_1$ is at most the original angle. The two original angles add up to $\pi$. The image of $I_1$ is a straight segment, so the two image angles also add up to $\pi$. Hence both angles are preserved, all distances between points of $J$ and points of $I_1$ are multiplied by exactly $c$, and the same is true if $I_2$ has parts on both sides of $z$. So $v|_{I_1\cup I_2}$ is $c$ times the restriction of an affine isometry $\Phi$. A point of the convex hull lies on a segment whose end points are in $I_1\cup I_2$ and whose length is multiplied by exactly $c$; since $v$ is $c$-Lipschitz, $v=c\,\Phi$ there. The existence of maximal sets follows since the closure of the union of a chain of such convex sets is again such a set. If the interiors of two blocks meet, then the two affine maps coincide, and the argument just given shows that $v$ is $c$ times an isometry on the convex hull of the union, which contradicts maximality.
+\end{proof}
+
+\begin{lemma}[gain]\label{gain}
+Let $\mathcal L$ be the set of all maximal taut segments, modulo $\Z^2$, that are not contained in a block. By Lemma \ref{cross} no other taut segment that is not on the same line meets the interior of a segment in $\mathcal L$. There are countably many Borel sets $S_k\subset\R$ and Lipschitz maps $\pi_k,\tau,t'$ on $S_k$ such that the segments in $\mathcal L$ are
+\[r\mapsto\pi_k(w)+r\tau(w),\qquad-a(w)\le r\le b(w),\quad w\in S_k,\]
+each segment belongs to exactly one pair $(k,w)$, and
+\begin{equation}\label{gainineq}
+\int_O\Bigl(c+\frac{\det\nabla v}c\Bigr)dx\ \ge\ \sum_k\int_{S_k}\tfrac12(a+b)\bigl[m(w,-a)+m(w,b)\bigr]dw .
+\end{equation}
+Here $J(w,r)=|\tau^\perp\cdot(\pi_k'+r\tau')|$, $J'(w,r)=t'^\perp\cdot\partial_w\bigl(v(\pi_k(w))+c\,r\,t'(w)\bigr)$, taken with the same orientation as $J$, and $m=cJ+J'\ge0$. All three are affine functions of $r$ on $[-a,b]$.
+\end{lemma}
+\begin{proof}
+For a rational line $\Pi$ and a rational number $\lambda>0$ we consider the class of all segments in $\mathcal L$ that cross $\Pi+\Z^2$ at an angle at least $\lambda$ and at a distance at least $\lambda$ from both end points. Countably many classes contain all segments. We then remove repetitions, see below. The segments of one class do not cross and extend by $\lambda$ to both sides of $\Pi$, so their directions $\tau(w)$ are Lipschitz functions of the crossing point $w$. Since $v(\pi_k\pm\lambda\tau)=v(\pi_k)\pm c\lambda t'$, $t'(w)$ is also Lipschitz.
+
+Without the absolute value, the expression for $J$ is affine in $r$. It does not change its sign in the interior of a segment: otherwise, at density points of $S_k$ at which the end point functions $a,b$ are approximately continuous (Lusin), neighbouring segments would cross it. At almost every point of the union of the segments $v$ is differentiable, $\nabla v\,\tau=c\,t'$ and $|\nabla v|\le c$. Therefore
+\[\nabla v=c\,t'\otimes\tau+\bar y\,t'^\perp\otimes\tau^\perp,\qquad|\bar y|\le c,\qquad J'=\bar yJ,\qquad c+\frac{\det\nabla v}c=c+\bar y .\]
+Almost everywhere on $K_1$ we have $|\nabla v|=|\nabla u|<c$, because $|\Gamma|=0$. So the segments cover almost nothing of $K_1$. By the area formula $\int_O(c+\frac1c\det\nabla v)\ge\sum_k\int_{S_k}\int_{-a}^bm\,dr\,dw$; the integrand is nonnegative on the rest of $O$. Since $m$ is affine in $r$, this is \eqref{gainineq}.
+
+\step{Measurability.} Fix $\Pi$ and $\lambda$ and consider one period of $\Pi$. Tautness is a closed relation and the lengths lie in $[2\lambda,R]$. So the points $w$ that are crossed, in the sense of this class, by a segment between a taut pair $(p,q)$ form a compact set $W$, the projection of a compact set. For the same reason, for every $s$ the set of those $w$ for which there is such a pair whose end point on a given side of $\Pi$ has distance at least $s$ from $w$ is compact. The points in blocks belong to countably many convex sets, and we remove these. This does not remove any segment of $\mathcal L$: if an interior point of a taut segment lies in a block, then the proof of Lemma \ref{cross}, which only uses that $v$ is $c$ times an isometry on segments, shows that $v$ is $c$ times an isometry on the convex hull of the segment and the block, so the segment lies in the block. Through each remaining $w$ there is only one maximal taut segment, since two would cross. So $\tau(w)$ is single valued, and as the set of pairs is compact, $\tau$ is continuous on the remaining set. The functions $a(w)$ and $b(w)$ are the largest distances just mentioned and hence are upper semicontinuous. (The taut pairs through $w$ are collinear and extend by $\lambda$ to both sides, so by the remark on unions the two largest distances are attained by one taut segment.)
+
+To remove repetitions, we order the classes. We keep each segment only in the first class in which it occurs, and there only at the first crossing with $\Pi+\Z^2$, in a fixed orientation, \emph{that satisfies the conditions of the class}, namely angle at least $\lambda$ and distance at least $\lambda$ from both ends. These conditions are expressed by countably many Borel inequalities for $\tau,a,b$. So the $S_k$ are Borel sets.
+\end{proof}
+
+\section{The cost away from $\Gamma$}\label{sec:far}
+
+Let $\beta>0$. In this section we consider the points of $K_1\setminus K_b$ in $\{x\le c-\beta\}$. We divide $\{x\le c-\beta\}\cap Q$ into finitely many small cells, each contained in a ball as in Theorem \ref{graph}, with diameter much smaller than $\beta/(4M)$. The functions $h$ and $g_j$ are defined from the points $q\in K_1$ as in the proof of Theorem \ref{area}; only \eqref{oneside} is used.
+
+\paragraph{Grouping by the direction of the segment.} Divide the unit circle into disjoint half-open short arcs $A_1,\dots,A_N$ with midpoints $e_j$, and let $\tilde A_j$ be a slightly larger arc. If $p$ is removed because of $q$, we put $p$ into the $j$-th group if the \emph{direction of the segment}, $\tau=(p-q)/|p-q|$, lies in $A_j$. The function $g_j=\sup g_h$ is formed with all $q\in K_1$ whose direction seen from the centre of the cell lies in $\tilde A_j$. Since the cells are much smaller than $\beta/(4M)\le|p-q|$, every $q$ with $\tau\in A_j$ is among them. The arcs are so short that Step 4 of the proof of Theorem \ref{graph} applies and that all lines with directions in $\tilde A_j$ are transversal to the graph of $g_j$.
+
+\begin{remark}
+It would not be correct to group by the position of $q$. An end point $p_0$ of a taut segment can have several partners $q_1,q_2,\dots$ on the same segment. Seen from the centre of the cell they have different directions, which can lie in different arcs, and then this end point would be counted twice. This can happen for a set of segments of positive measure. The direction $\tau$, on the other hand, is the same for all partners on one segment.
+\end{remark}
+
+\paragraph{General position of arcs and cells.} In the limit $\eps\to0$ directions in the closure of $A_j$ can occur. We therefore choose the boundary directions of the arcs and the boundaries of the cells such that the following (segment, end point) pairs have measure zero with respect to $dw$: those whose $\tau$ is a boundary direction, and those whose end point lies on the boundary of a cell. For different values of the boundary directions (or positions) these sets are disjoint, so all but countably many values are allowed.
+
+We use coordinates $p=(z,r)$ in a cell, with $r$ in the direction $e_j$. By the proof of Theorem \ref{area} the removed points of the $j$-th group satisfy $0\le r-g_j(z)\le C_\beta\eps$. So on each line $z=\mathrm{const}$ the cost is at most $C_\beta\eps$, and by Fatou's lemma we can take the upper limit on each line separately.
+
+\step{(i) First step of the removal.} Fix $z$ such that $g_j$ is differentiable at $z$. Suppose that for a sequence $\eps\to0$ there are points $p_\eps=(z,r_\eps)\in K_1\setminus K_a$ in the group, removed because of $q_\eps$, with $q_\eps\to q$. Then $p_0=(z,g_j(z))\in K_1$ and $(p_0,q)$ is taut. From $h_{q_\eps}(p_0)\ge0$ and $h_{q_\eps}(p_\eps)<(\frac12+\xi)\eps|p_\eps-q_\eps|$ we get
+\begin{equation}\label{first}
+\limsup\frac{r_\eps-g_j(z)}\eps\le\max_q\Bigl(\frac12+\xi\Bigr)\frac{|p_0-q|}{e_j\cdot\nabla h_q(p_0)},
+\end{equation}
+where $q$ runs through all taut partners of $p_0$ for which $(p_0-q)/|p_0-q|$ lies in the closure of $A_j$. Since $g_{h_q}\le g_j$ with equality at $z$, we have $\nabla h_q(p_0)=\kappa n$, where $n$ is the unit normal of the graph of $g_j$ and $\kappa>0$. As $dz=(e_j\cdot n)\,d\Hone$ on the graph, the limit cost of the $j$-th group in the cell is at most
+\begin{equation}\label{far}
+\int\Bigl(\frac12+\xi\Bigr)|p_0-q|\,\frac{-G_c(\nabla u(p_0))}\kappa\,d\Hone(p_0).
+\end{equation}
+
+\step{(ii) A pointwise estimate.} Let $F=\nabla u(p_0)$ and let $T\perp n$ be a unit vector. We have $\kappa n=c\tau-F^Tt'$ and $\kappa(\tau\cdot n)=c-t'\cdot F\tau>0$. Let $V$ be the matrix with $V\tau=c\,t'$ and $VT=FT$. Then $V=F+a\otimes n$ for a vector $a$. Applying this to $\tau$ and multiplying by $t'$ gives $(a\cdot t')(\tau\cdot n)=c-t'\cdot F\tau$, so $a\cdot t'=\kappa$ and $V^Tt'=F^Tt'+\kappa n=c\tau$. Hence $V=c\,t'\otimes\tau+\bar y\,t'^\perp\otimes\tau^\perp$ for some $\bar y\in\R$. Let $F_{11}=t'\cdot F\tau$, $F_{12}=t'\cdot F\tau^\perp$, $F_{21}=t'^\perp\cdot F\tau$, $F_{22}=t'^\perp\cdot F\tau^\perp$. Since $2\rho(F)\ge F_{11}-F_{22}$, \eqref{G} gives
+\[G_c(F)\ge(F_{11}-c)(F_{22}+c)-F_{12}F_{21}.\]
+With $a_2=a\cdot t'^\perp$ we have $F_{11}=c-\kappa(\tau\cdot n)$, $F_{12}=-\kappa(\tau^\perp\cdot n)$, $F_{21}=-a_2(\tau\cdot n)$, $F_{22}=\bar y-a_2(\tau^\perp\cdot n)$. The terms with $a_2$ cancel, and
+\begin{equation}\label{point}
+-G_c(F)\le\kappa(\tau\cdot n)(\bar y+c).
+\end{equation}
+
+\step{(iii) Exceptional end points.} The following points $p_0$ do not contribute.
+\begin{itemize}
+\item \emph{$p_0$ lies in a block $B$.} Any two points of $B\cap K_1$ have their distance multiplied by exactly $c$. If such points $p_0$ on a graph had an accumulation point among themselves, then $|\nabla u\,T|=c$ there for some unit vector $T$, contrary to $x<c$. So there are only countably many such points.
+\item \emph{$p_0$ does not lie in a block, but is an interior point of the maximal taut segment that contains $(p_0,q)$.} Then there is a taut partner $\hat q$ on the other side, and $\nabla h_{\hat q}(p_0)=-\nabla h_q(p_0)$. So $e_j\cdot\nabla h_{\hat q}(p_0)<0$ and $h_{\hat q}<0$ at the points $(z,r)$ with $r$ slightly larger than $g_j(z)$. Since $h_{\hat q}\ge0$ on $K_1$, the only point of $K_1$ on this line with $0\le r-g_j(z)\le C_\beta\eps$ is $p_0$, and the cost on this line is zero. (If $p_0$ is an interior point of \emph{another} taut segment, not on the same line, then $p_0$ lies in a block by Lemma \ref{cross}.)
+\end{itemize}
+
+\step{(iv) Comparison with the gain.} The remaining $p_0$ are end points of maximal taut segments that are not contained in a block. In the parametrisation of Lemma \ref{gain}, consider the ends $p_0(w)=\pi_k(w)-a(w)\tau(w)$. This point is the transversal intersection of a line whose direction lies in the $j$-th arc with a Lipschitz graph, so it is a Lipschitz function of $w$. For almost every $w$ either $p_0'(w)=0$, and there is no contribution, or $p_0'(w)$ is parallel to $T$. (The points at which the graph is not differentiable have length zero on the graph, and by the one-dimensional area formula $p_0'=0$ for almost all corresponding $w$.) Hence
+\[|\tau\cdot n|\,|p_0'|=|\tau^\perp\cdot p_0'|=J(w,-a),\qquad\bar yJ(w,-a)=t'^\perp\cdot Fp_0'=J'(w,-a),\]
+with the orientation convention of Lemma \ref{gain}. The second identity holds because $u(p_0(w))=v(\pi_k(w))-c\,a(w)\,t'(w)$. (At the end $r=-a$ the partners lie on the side of larger $r$, so the vectors $\tau,t'$ of (i) and (ii) are $-\tau(w),-t'(w)$. As both change their sign, $V$ and $\bar y$ do not change.) By \eqref{far}, \eqref{point} and the area formula, the limit cost of the group in the cell is at most
+\[\Bigl(\frac12+\xi\Bigr)\int(a+b)\,m(w,-a)\,dw\]
+over the corresponding end points. The ends $r=b$ are treated in the same way. In each group a point $p_0$ is counted only with the segment for which the maximum in \eqref{first} is attained. The direction of the segment determines the group, and the end point determines the cell. So by the general position of arcs and cells each (segment, end point) pair is counted at most once.
+
+\step{(v) The second step of the removal costs $o(\eps)$.} Fix $z$ and suppose that for a sequence $\eps\to0$ there are $p_\eps=(z,r_\eps)\in K_a$ and $q_\eps\in K_a$ with $s(p_\eps,q_\eps)<\eps|p_\eps-q_\eps|$. We may assume that $q_\eps\to q$; then $p_\eps\to p_0$, $(p_0,q)$ is taut and $|p_0-q|=L>0$. Since $s$ is of class $C^2$ near $(p_0,q)$ and $p_0,q\in K_1$,
+\begin{align*}
+s(p_\eps,q_\eps)&\ge s(p_\eps,q)+s(p_0,q_\eps)-s(p_0,q)-C|p_\eps-p_0||q_\eps-q|\\
+&\ge2\bigl(\tfrac12+\xi\bigr)\eps(L-o(1))-o(\eps)=(1+2\xi)\eps L-o(\eps),
+\end{align*}
+because $p_\eps,q_\eps\in K_a$, $|p_\eps-p_0|=O(\eps)$ and $|q_\eps-q|=o(1)$. For small $\eps$ this contradicts $s(p_\eps,q_\eps)<\eps|p_\eps-q_\eps|$. So on each line no point is removed in the second step if $\eps$ is small.
+
+\section{The cost near $\Gamma$}\label{sec:near}
+
+Now we consider the points of $K_1\setminus K_b$ in $\{c-\beta<x\le c\}$. The constants in the proof of Theorem \ref{layer} ($\eta,\Lambda,C_0,\gamma_0$ etc.) are fixed and do not depend on $\xi$. We choose the parameters in the following order: $\lambda$ small; $\gamma_1\le\gamma_0$ with $\gamma_1\ll\xi^2\lambda^2$, such that the sets $\Sigma^\In_{\gamma_1}\setminus\Sigma^\In_0$ and $\Sigma^\Out_{\gamma_1}\setminus\Sigma^\Out_0$ defined in (ii) have small length, which is possible since $K_1$ is fixed; $\nu\ll\xi\lambda^2$; then the compact sets and $\ell_0$ in (ii); then $\beta$ small; finally $\eps\to0$. We call a set of points \emph{negligible} if the upper limit of its cost divided by $\eps$ tends to zero when the limits are taken in this way. Constants $C_\lambda$ may depend on $\lambda$.
+
+\step{(i) Removing unimportant points.} By the proof of Theorem \ref{layer} we have the following.
+\begin{itemize}
+\item The points with $\gamma\ge\gamma_1$ have cost at most $C_{\gamma_1}\eps\beta$: we use balls whose radius is a small multiple of $\gamma_1$. They are negligible.
+\item The points with $\gamma<\gamma_1$ that are nearly tangential in the sense of part (d) there have cost at most $C\eps\gamma_1^{k/2}$. They are negligible.
+\item For a measurable set $A\subset\Gamma$, the points with $\gamma<\gamma_1$ whose projection to $\Gamma$ lies in $A$ have cost at most $C\eps|A|$, with $C$ independent of $\lambda$. For the points in part (e), projected in the direction $e$, this is Remark \ref{persigma}. For points with $b\le C_0\sqrt\eps$ there is no direction $e$. For these we project in the direction $\tau_0$ where $\alpha\ge\lambda/2$, and to the nearest point of $\Gamma$ elsewhere. In the second case the cost per unit length is at most $C\cdot C_0\sqrt\eps\cdot C_0\sqrt\eps$. In the first case $c-x$ is comparable to $\psi d$ with $\psi=|\tau_0\cdot\nabla x|\ge m\alpha$, so $d\le CC_0\sqrt\eps/\alpha$, the area element is at most $2\alpha\,d\sigma\,dd$, and the cost per unit length is at most $C\cdot C_0\sqrt\eps\cdot\alpha\cdot CC_0\sqrt\eps/\alpha$.
+\item In particular, the points whose projection lies in $\{\alpha\le\lambda\}$ have cost at most $C\eps\lambda^k$ and are negligible.
+\item The points with $b=c-x(p)<4\eps$ have area at most $C\eps$ by (N2), so their cost is at most $C\eps^2$, and they are negligible.
+\end{itemize}
+\emph{From now on we only consider removed points $p$ with $b\ge4\eps$.} Then $\gamma\ge b\ge4\eps$ for every partner $q$ of $p$. Without this restriction the partners could be arbitrarily close to $p$, and the compactness argument in (ii) would fail.
+
+We may thus assume that $\alpha\ge\lambda$ at the projection. Let $\Gamma_\lambda=\Gamma\cap\{\alpha\ge\lambda\}$. We claim that
+\begin{equation}\label{longL}
+L=|p-q|\ge c'\lambda .
+\end{equation}
+If $-\tau$ points away from $\Gamma$, this was shown at the beginning of (e4). If $-\tau$ points towards $\Gamma$, then $g(r)\le\gamma-c'\lambda r$ for $r\le c''\lambda$, and $g(L)\ge0$ implies that $L\le C\gamma/\lambda$ or $L\ge c''\lambda$. The first is impossible, because $L\ge c'\sqrt\gamma$ by (b1), whose proof uses only $\gamma\ge4\eps$, and $\gamma\le\gamma_1\ll\lambda^2$. This proves \eqref{longL}, and it follows that the second derivatives of $h_q$ near $p$ are bounded by $C_\lambda=C/\lambda$.
+
+In $\{x<c\}$ near $\Gamma_\lambda$ we use coordinates $(\sigma,d)$: from $\sigma\in\Gamma$ we go a distance $d$ in the direction $\pm\tau_0(\sigma)$ into $\{x<c\}$. If $T_\Gamma$ is the unit tangent of $\Gamma$, the area element is
+\[\bigl|\det(T_\Gamma,\tau_0)+d\det(\partial_\sigma\tau_0,\tau_0)\bigr|\,d\sigma\,dd=\alpha\Bigl(1+O\Bigl(\frac d\lambda\Bigr)\Bigr)d\sigma\,dd .\]
+Since $\lambda$ is fixed before $\beta$, the error is $o(1)$. We set up these coordinates where $\alpha\ge\lambda/2$. If we pass from the projection in the direction $e$ to the one in the direction $\tau_0$, $\alpha$ changes only by $O(d)\le\lambda/2$, so all points under consideration are covered. Moreover
+\begin{equation}\label{lin}
+c-x=\psi d+O(d^2),\qquad\psi\ge\tfrac12m\lambda .
+\end{equation}
+
+\step{(ii) Limit end points.} Let $\Sigma_1=K_1\cap\Gamma_\lambda$. A taut partner $q$ of $\sigma\in\Sigma_1$ is called \emph{inward} if the segment from $\sigma$ to $q$ first enters $\{x>c\}$, and \emph{outward} if it first enters $\{x<c\}$. For $\gamma\le\gamma_1$ one of the two cases occurs by (b2), since $\alpha\ge\lambda\gg\sqrt{\gamma_1}$. For $0\le\mu\le\gamma_1$ let $\Sigma^\In_\mu$ and $\Sigma^\Out_\mu$ be the sets of all $\sigma\in\Sigma_1$ with an inward, respectively outward, taut partner with $\gamma\le\mu$. If $\gamma=0$, then $t'\cdot\nabla u(\sigma)\tau=c$, and by (N1) $\tau=\pm\tau_0$, $t'=\pm t'_0$ with the same sign and $\nabla h_q(\sigma)=0$.
+
+These sets are closed. To see this, it is enough to show that taut partners satisfy $L\ge c''\lambda$ for $\gamma\le\gamma_1$. For a taut pair $\int_0^Lg=0$. For an outward partner $g$ is strictly increasing for $r\le c''\lambda$, and $g(0)\ge0$. For an inward partner $g$ is strictly decreasing there, and $g(L)\ge0$. So in both cases $L\le c''\lambda$ would give $\int_0^Lg>0$. The sets $\Sigma^\In_\mu$ and $\Sigma^\Out_\mu$ decrease as $\mu\downarrow0$, with intersections $\Sigma^\In_0$ and $\Sigma^\Out_0$. This justifies the choice of $\gamma_1$.
+
+By compactness, for each neighbourhood $\mathcal N$ of $\Sigma^\In_{\gamma_1}\cup\Sigma^\Out_{\gamma_1}$ in $\Gamma$ and for small $\beta$ and $\eps$, all removed points with $b\ge4\eps$ and $\gamma<\gamma_1$ project into $\mathcal N$. Here \eqref{longL} guarantees that a limit of partners is different from the limit of the points $p$. By (i) and the continuity of the measure, it is enough to consider points that project near $\Sigma^\In_0\cup\Sigma^\Out_0$. More precisely, for $\sigma\in\Sigma^\In_0$ let $L(\sigma)$ be the largest distance to an inward taut partner with $\gamma=0$. This function is upper semicontinuous. By Lusin's theorem there is a compact set $\mathcal P_0\subset\Sigma^\In_0\setminus\Sigma^\Out_{\gamma_1}$ on which $L$ is continuous, and there are compact sets
+\[\Po\subset\Sigma^\Out_0,\qquad\Pin\subset\mathcal P_0,\]
+such that what is left out has arbitrarily small length, up to $|\Sigma^\Out_{\gamma_1}\setminus\Sigma^\Out_0|$, which is small. By the Lebesgue density theorem and Egorov's theorem we can also achieve the following for some $\ell_0>0$: in every arc of length $\ell<\ell_0$ around a point of $\Po$ (of $\Pin$) the gaps of $\Sigma^\Out_0$ (of $\mathcal P_0$) have length at most $\nu\ell$.
+
+Let $\mathcal P=\Pin\cup\Po$. We call a removed point with depth $d$ \emph{good} if its projection has a distance at most $C_1d$ from $\mathcal P$. The projections in the directions $e$ and $\tau_0$ differ by at most $Cd\sqrt{\gamma_1}/\lambda\le\frac12C_1d$. So both projections of a point that is not good lie outside $\mathcal P$, and these points are negligible by (i). On both sides of the projection of a good point there are points of $\Sigma^\Out_0$ (or of $\mathcal P_0$) at a distance at most $C\nu d$.
+
+\step{(iii) There are no good points near $\Po$.} Let $p\in K_1$ be a good point near $\Po$. Choose $\sigma_1\in\Sigma^\Out_0$ at a distance at most $C\nu d$ from its projection, with an outward partner $q_1$, $\gamma=0$. Then $h_{q_1}(\sigma_1)=0$, $\nabla h_{q_1}(\sigma_1)=0$, and the second derivative of $h_{q_1}$ in the direction $\tau_0$ is $-t'\cdot D^2u[\tau_0,\tau_0]=-\psi$, because $\tau$ points to the side $x>c$. Hence
+\[h_{q_1}(p)\le-\frac{\psi d^2}2+C_\lambda\nu d^2+C_\lambda d^3<0 .\]
+The second term is absorbed because $C_\lambda=C/\lambda$, $\nu\ll\lambda^2$ and $\psi\ge\frac12m\lambda$, and the third one because $\beta$ is small. This contradicts $p\in K_1$.
+
+\step{(iv) Near $\Pin$: the cost of the first step.} Let $p\in K_1\setminus K_a$ be a good point near $\Pin$, removed because of $q$, with $\gamma<\gamma_1$. If $-\tau$ pointed away from $\Gamma$, then in the limit we would find a point of $\Pin$ with an outward partner and $\gamma\le\gamma_1$, contrary to the choice of $\mathcal P_0$. So for small $\beta$ and $\eps$, $-\tau$ points towards $\Gamma$. Going from $p$ in the direction $-\tau$ to $\sigma'\in\Gamma$ we get
+\begin{equation}\label{in}
+h_q(p)\ge h_q(\sigma')+\int(c-x)\ge h_q(\sigma')+\Bigl(1-\frac{C\sqrt{\gamma_1}}\lambda-C_\lambda d\Bigr)\frac{\psi d^2}2 .
+\end{equation}
+(The angle between $\tau$ and $\pm\tau_0$ is at most $C\sqrt{\gamma_1}$. Since $\psi$ is only bounded below by a multiple of $\lambda$, the relative error contains the factor $1/\lambda$.) On both sides of $\sigma'$ there are points of $K_1\cap\Gamma$ at a distance at most $C\nu d$. There $h_q\ge0$, and the second derivatives are bounded, so $h_q(\sigma')\ge-C_\lambda\nu^2d^2$. From $h_q(p)<(\frac12+\xi)\eps|p-q|$ we obtain
+\begin{equation}\label{depth}
+\frac{\psi d^2}2\le(1+o(1))\Bigl(\frac12+\xi\Bigr)\eps|p-q| .
+\end{equation}
+Here and below $o(1)$ denotes quantities that tend to zero in the limits described above.
+
+\emph{Length.} In the limit $\eps,\beta\to0$, $q$ tends to an inward taut partner of some $\sigma\in\Pin$ with $\gamma\le\gamma_1$. We claim that every such partner has $\gamma=0$. Let $\theta$ and $\phi$ be the oriented angles from $\tau_0$ to $\tau$ and from $t'_0$ to $t'$, with signs chosen such that both are small. Since $\sigma$ is a density point of $\Sigma_1$, $h_q\ge0$ on $\Sigma_1$ and $h_q(\sigma)=0$, the tangential component of $\nabla h_q(\sigma)=c\tau-\nabla u^Tt'$ vanishes. The component of $\nabla h_q(\sigma)$ in the direction $\tau_0^\perp$ is $c\sin\theta-y\sin\phi$, the component in the direction $\tau_0$ is $O(\theta^2+\phi^2)$, and the tangent of $\Gamma$ has a $\tau_0^\perp$-component of absolute value $\alpha\ge\lambda$. So
+\[c\sin\theta-y\sin\phi=O\Bigl(\frac{\theta^2+\phi^2}\lambda\Bigr).\]
+On the other hand $\sigma$ also has an inward partner with $\gamma=0$, that is, in the direction $\pm\tau_0$. Since $v$ is $c$-Lipschitz, the angle between the images of the two segments is at most the angle between the segments, so $|\phi|\le|\theta|$. Now $|y|\le c-g_0$ and $|\theta|\le C\sqrt{\gamma_1}\ll\lambda$ imply $\theta=\phi=0$, which means $\gamma=0$. Hence all these partners of $\sigma$ lie on one ray, and the largest distance is $L(\sigma)$. Since $L$ is upper semicontinuous on $\Sigma_0^\In$ and continuous on $\mathcal P_0$, we get $|p-q|\le L(\sigma)+o(1)$, uniformly for $\sigma\in\Pin$ close to the projection of $p$.
+
+\emph{Cost.} On each line in the direction $\tau_0$ we have $-G_c=(y+c)(c-x)$. By \eqref{lin} and \eqref{depth} the cost on the line through $\sigma$, including the factor $\alpha$ of the area element, is at most
+\[(1+o(1))(y+c)\,\alpha\int_0^d\psi r\,dr\le(1+o(1))\Bigl(\frac12+\xi\Bigr)\eps\,L(\sigma)(y+c)\,\alpha .\]
+The points that project to $\Pin$ have total cost at most
+\begin{equation}\label{nearcost}
+(1+o(1))\Bigl(\frac12+\xi\Bigr)\eps\int_{\Pin}L(\sigma)\bigl(y(\sigma)+c\bigr)\alpha\,d\sigma .
+\end{equation}
+For the good points that do not project to $\Pin$, the cost on each line is also at most $C\eps$, and the total measure of these lines is negligible.
+
+\emph{Comparison with the gain.} A point $\sigma\in\Pin$ has no outward partner with $\gamma=0$, so it is an end point of a maximal taut segment, of length $L(\sigma)$. With at most countably many exceptions it does not lie in a block: otherwise at an accumulation point $|\nabla u\,T_\Gamma|=c$ would hold, but $T_\Gamma$ is not parallel to $\tau_0$, since $\alpha\ge\lambda$, and $|y|<c$. By transversality $\sigma$ is a Lipschitz function of the parameter $w$ in Lemma \ref{gain}. Since $\nabla u(\sigma)\tau_0=c\,t'_0$, the matrix $V$ in part (ii) of Section \ref{sec:far} is $\nabla u(\sigma)$ itself, with $\bar y=y(\sigma)$, and as in part (iv) there we get $(y+c)\,\alpha\,d\sigma=m\,dw$. These end points are different from those in Section \ref{sec:far}, where $x<c$.
+
+\step{(v) Near $\Pin$: no good point is removed in the second step.} Let $p\in K_a$ be a good point near $\Pin$, and let $q\in K_a$ with $s(p,q)<\eps|p-q|$. As in (iv), $-\tau$ points towards $\Gamma$, \eqref{in} holds, and $d\le C_\lambda\sqrt\eps$. More precisely $d^2\le C\eps|p-q|/\lambda$. Choose points $\sigma_a,\sigma_b\in K_1\cap\Gamma$ on both sides of $\sigma'$ at a distance at most $C\nu d$. Since $q\in K_a$, $h_q(\sigma_a)\ge s(\sigma_a,q)\ge(\frac12+\xi)\eps|\sigma_a-q|$, and the same holds for $\sigma_b$. As the second derivatives are bounded,
+\[h_q(\sigma')\ge\Bigl(\frac12+\xi\Bigr)\eps|p-q|-o(\eps)-C_\lambda\nu^2d^2 .\]
+Next choose $\sigma_1\in\mathcal P_0$ at a distance at most $C\nu d$ from the projection of $p$, and let $q_1$ be its inward partner with $\gamma=0$ at the largest distance $L(\sigma_1)$. As $p\in K_a$, $s(p,q_1)\ge(\frac12+\xi)\eps|p-q_1|$. On the other hand $h_{q_1}$ and its gradient vanish at $\sigma_1$, so
+\[s(p,q_1)\le h_{q_1}(p)\le\frac{\psi d^2}2+C_\lambda\nu d^2+o(\eps).\]
+Since $L$ is continuous on $\mathcal P_0$, for points $\zeta\in\Pin$ close to $\sigma_1$ we have $L(\sigma_1)=L(\zeta)+o(1)\ge|p-q|-o(1)$ by (iv), and thus $|p-q_1|\ge|p-q|-o(1)$. (It would not be enough to take $\sigma_1\in\Sigma^\In_0$, because upper semicontinuity gives the opposite inequality.) So $\frac12\psi d^2\ge(\frac12+\xi)\eps|p-q|-C_\lambda\nu d^2-o(\eps)$. We insert this and the bound for $h_q(\sigma')$ into \eqref{in} and use $d^2\le C\eps|p-q|/\lambda$, $C_\lambda=C/\lambda$:
+\[s(p,q)=h_q(p)\ge(1+2\xi)\eps|p-q|-C\Bigl(\frac\nu{\lambda^2}+\frac{\sqrt{\gamma_1}}\lambda\Bigr)\eps|p-q|-o(\eps)>\eps|p-q| ,\]
+because $\nu\ll\xi\lambda^2$ and $\sqrt{\gamma_1}\ll\xi\lambda$. This is a contradiction.
+
+\section{Conclusion of the proof}\label{sec:concl}
+
+\begin{proof}[Proof of Theorem \ref{costgain}]
+For each $\beta$, Section \ref{sec:far} gives the limit cost in $\{x\le c-\beta\}$, and Section \ref{sec:near} gives the rest. Every (segment, end point) pair is counted at most once. So the sum of all limit costs is at most
+\[\Bigl(\frac12+\xi\Bigr)\sum_k\int_{S_k}(a+b)\bigl[m(w,-a)+m(w,b)\bigr]dw\le(1+2\xi)\int_O\Bigl(c+\frac{\det\nabla v}c\Bigr)dx\]
+by Lemma \ref{gain}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+By Section \ref{sec:red} it is enough to prove \eqref{goal}. Let first $|F_0|<1$, let $u$ be generic and $c\notin\mathcal Z$. By \eqref{hdrop} and Theorem \ref{costgain},
+\[H(c-\eps)\ge H(c)-\eps\frac{H(c)}c-2\xi\eps\int_O\Bigl(c+\frac{\det\nabla v}c\Bigr)-o(\eps).\]
+Dividing by $c-\eps$ we get $f(c-\eps)\ge f(c)-C\xi\eps-o(\eps)$ for $f=H/c$, with $C$ independent of $\xi$. The function $f$ does not depend on $\xi$ either. Letting first $\eps\to0$ and then $\xi\to0$, we obtain (B) of Lemma \ref{ae} for every $c\notin\mathcal Z$. By Theorem \ref{layer}, (A) holds near every $c\notin\mathcal Z$. So Lemma \ref{countable} shows that $H(c)\ge0$ for all $c>1$. We take $c=1+\delta$. By Lemma \ref{opt} there is an optimal $K$, and \eqref{goal} follows for $u$ from Theorem \ref{crit}.
+
+Now let $u$ be any Lipschitz map with $u-F_0x$ periodic and $|F_0|<1$. We mollify $u$ and add a small $w_n\in\mathcal W$ as in Lemma \ref{generic}. This gives generic maps $u_n$ with the same $F_0$, such that $\nabla u_n$ is uniformly bounded and $\nabla u_n\to\nabla u$ almost everywhere. Since $S_\delta$ is continuous, $\int_QS_\delta(\nabla u)=\lim\int_QS_\delta(\nabla u_n)\ge0$ by dominated convergence. Only the final inequality is used in this step, so the constants in Theorem \ref{layer} need not be uniform in $n$. Finally, if $|F_0|=1$, we apply the result to $(1-\frac1n)u$ and let $n\to\infty$.
+\end{proof}
+
+\begin{remark}\label{sharp}
+The estimate $H(c)\ge0$ cannot be improved. Let $u=(f_1(x_1),0)$, where $f_1$ is smooth and $f_1'\ge0$ is periodic with mean less than $1$ and maximum greater than $1$. Then $H(c)=0$ for all $c>1$. If $c\ge\max f_1'$, then $K=\R^2$ is admissible and $H(c)\ge0$. For smaller $c$ we approximate $u$ in $C^1$ by generic maps as in the proof above; for these $H(c)\ge0$, and as in Lemma \ref{opt} a Hausdorff limit of optimal sets gives $H(c)\ge0$ for $u$. Conversely, $G_c(\nabla u)=c(f_1'-c)$. On a horizontal line that meets $K$, each gap $(a,b)$ of $K$ satisfies $\int_a^b(f_1'-c)=f_1(b)-f_1(a)-c(b-a)\le0$, and on horizontal lines that do not meet $K$ the mean of $f_1'-c$ is negative. So $H(c)\le0$.
+\end{remark}
+
+\section{Verification}\label{sec:ver}
+
+\subsection{Formal proof}
+Theorem \ref{main} has been proved in Lean (version 4.36.0) with the library Mathlib (v4.36.0, commit \texttt{fc4f59e5}). The theorem is called \texttt{Morrey.main\_theorem}. For every $\delta>0$, every real $2\times2$ matrix $F_0$ and every Lipschitz map $u$ of the Euclidean plane such that $u-F_0x$ is invariant under translations by $\Z^2$, it states that $S_\delta(\nabla u)$ is integrable over $[0,1]^2$ and that \eqref{mainineq} holds. There are no further hypotheses. The formal proof contains no unproved statements and uses only the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Theorem \ref{trunc} and Kirszbraun's theorem in the plane are proved in it as well. All 357 files were compiled from scratch, using a prebuilt Mathlib, on two computers. The formal definitions of $S_\delta$ and of its arguments were checked against \eqref{conformal} and \eqref{Sdef}; it is also proved formally that $x$ is the operator norm and that $xy=\det F$. In addition, an AI system (Gemini Neon Medium, in a new session) was asked to write its own formal statement from the theorem in ordinary mathematical language before opening the code. The two formal statements were then proved in Lean to be equivalent.
+
+The formal proof follows the same route as this paper, but it is not a sentence-by-sentence translation. For example, it proves Theorem \ref{area} without Theorem \ref{graph}, and it groups the classes in part (e) of Section \ref{sec:layer} differently. So Lean guarantees Theorem \ref{main}, not every sentence of the proof given here. Proposition \ref{notpoly} and Remarks \ref{growth} and \ref{sharp} are not part of the formal development in the form given here. The source code is available as supplementary material.
+
+\subsection{Numerical experiments}
+The following floating-point experiments are not part of the proof. In the case \eqref{goal} we have $S_\delta(F_0)=0$, and Theorem \ref{main} is equivalent to
+\[\vartheta:=\frac{\int_QS_\delta^+(\nabla u)\dx}{\int_QS_\delta^-(\nabla u)\dx}\ge1\qquad\text{whenever }|F_0|\le1,\ \ell_\delta(F_0)\le0\text{ and the denominator is not }0,\]
+where $S_\delta^\pm$ are the positive and negative parts. We minimised $\vartheta$ directly over periodic piecewise affine finite-element maps and over $F_0$, on grids from $16\times16$ to $48\times48$, in about 400 runs from different starting points. For $\delta\le0.3$ the values in the table were obtained by continuation from rescaled results for $\delta=0.5$; runs for $\delta=0.1$ from generic starting points did not converge. The smallest values found were
+\begin{center}
+\begin{tabular}{lcccccccc}\toprule
+$\delta$&0.01&0.05&0.15&0.3&0.5&1&2&4\\\midrule
+$\min\vartheta$&1.021&1.022&1.022&1.023&1.025&1.024&1.011&1.012\\\bottomrule
+\end{tabular}
+\end{center}
+No value below $1$ occurred. That the values are close to $1$ agrees with Remark \ref{growth}(iii). As a control, for the function obtained from $S_\delta$ by multiplying the positive part by $0.97$ the same search did find ratios below $1$. This function is not rank-one convex, so the control does not show that the search would detect a rank-one convex function that is not quasiconvex.
+
+\section*{Human and AI contributions}
+The author chose the problem and the direction of the work, and asked for the tests described below. The mathematics was found by AI systems. The functions $S_\delta$ are a simplification by Claude Opus 5.6 (Anthropic) of a function that Claude and Gemini Neon (Google) had found independently of each other. Claude found the proof, carried out the numerical experiments, searched the literature and drafted the manuscript. The identity \eqref{G}, the pointwise inequality \eqref{point}, the removal in two steps with the coefficient $\frac12$, and the factorisation in Lemma \ref{lem3}(b) are due to Gemini Neon. The estimate \eqref{drop} along the chord comes from the formalisation by GPT-6.3 Astra Light (OpenAI, used through Codex), and so does the proof of Proposition \ref{notpoly}, which it gave in a later review. The Lean proof was written by GPT-6.3 Astra Light and completed by Claude. Gemini Neon Medium (used through Antigravity), which had not written any of the code, compiled it on a second computer and wrote the independent formal statement.
+
+The proof was reviewed several times by Claude, Gemini Neon and GPT-6.3 Astra Light in separate sessions. A review of the first version found an error in the estimate of Section \ref{sec:far} (the double counting described in the remark there). Later reviews found several missing conditions and steps. All of these have been corrected. The author checked the overall logic of the proof and that the statement expresses the intended problem, with the assistance of GPT-6.2 Sol Instant (OpenAI), and compared the formal statement and its definitions with Theorem \ref{main}. The author did not check the details of all estimates or the code of the formal proof. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\appendix
+\section{Quasiconvexity of the truncated determinant}\label{app}
+
+We prove Theorem \ref{trunc} for Lipschitz test fields. The theorem and the method are those of Agazzi et al.\ \cite{Agazzi}; we write out all steps. Let $A^1,A^2$ be the rows of $A\in\M$, and for $z,w\in\R^2$ let $\det(z,w)=z_1w_2-z_2w_1$. Recall that $\D(A)=\det A$ if $|A|\le1$ and $\D(A)=2P-1$ if $|A|>1$.
+
+\begin{lemma}\label{A1}
+For $z\in\R^2$ let $g_z(A)=\det(z,A^2)+z\cdot(A^1-z)$. If $|z|=1$, then $\D(A)\ge g_z(A)$. If $z=A^1$ and $|A^1|\le1$, then $\D(A)\ge g_z(A)=\det A$.
+\end{lemma}
+\begin{proof}
+We have $g_z(A)=z\cdot b-|z|^2$ with $b=(A_{11}+A_{22},A_{12}-A_{21})$ and $|b|=2P$. So $g_z\le2P-1$ if $|z|=1$. Also $g_{A^1}(A)=\det A$. It remains to show that $\D\ge2P-1$ everywhere and that $\D\ge\det A$ if $|A^1|\le1$. We use
+\[\det A-(2P-1)=(1-P)^2-\rho^2=(1-P-\rho)(1-P+\rho).\]
+If $P+\rho\le1$, both factors are nonnegative and $\D=\det A\ge2P-1$. If $P+\rho>1$, then $\D=2P-1$ and the first factor is negative. If in addition $|A^1|\le1$, then $P-\rho\le1$, since the smaller singular value is at most the length of any row. So the second factor is nonnegative and $\det A\le2P-1=\D$.
+\end{proof}
+
+\begin{lemma}\label{A2}
+Let $B$ be the closed unit disc, $\mathsf p\in B$, and $v=\mathsf p\cdot x+\eta$, where $\eta$ is a $Q$-periodic Lipschitz function. Then there is $w=\mathsf p\cdot x+\zeta$ with a $Q$-periodic Lipschitz function $\zeta$ such that
+\begin{itemize}
+\item[{\rm(i)}] at almost every point either $\nabla w=\nabla v\in B$ or $|\nabla w|=1$;
+\item[{\rm(ii)}] $\int_Q\nabla w\cdot(\nabla v-\nabla w)\dx\ge0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $\mathcal C$ be the set of all $Q$-periodic functions $\zeta'$ for which $\mathsf p\cdot x+\zeta'$ is $1$-Lipschitz on $\R^2$. The set $\mathcal C$ is convex and contains $0$. It is closed in $L^2(Q)$: a sequence in $\mathcal C$ has a common Lipschitz constant, so if it converges in $L^2$, it converges uniformly, and the $1$-Lipschitz property is preserved. Let $\zeta$ be the $L^2$ projection of $\eta$ onto $\mathcal C$ and $h=\eta-\zeta$. Then $h$ is continuous and \cite[Chapter I]{KS}
+\begin{equation}\label{proj}
+\int_Qh(\zeta'-\zeta)\dx\le0\qquad\text{for all }\zeta'\in\mathcal C .
+\end{equation}
+
+(i) Almost everywhere on $\{h=0\}$ we have $\nabla h=0$, so $\nabla v=\nabla w\in B$. We show that $|\nabla w|=1$ a.e.\ on $\{h\ne0\}$. Suppose that $w$ is differentiable at $x_0$, $h(x_0)>0$, $\mathsf q=\nabla w(x_0)$ and $|\mathsf q|<1$. Let $2r=1-|\mathsf q|$, and let $r_1>0$ be so small that the periodic translates of $B(x_0,r_1)$ are disjoint and that on $B(x_0,r_1)$ we have $h>0$ and $w(x)\ge w(x_0)+\mathsf q\cdot(x-x_0)-r|x-x_0|$. For $s>0$ let
+\[k(x)=w(x_0)+s-|x-x_0| ,\]
+which is $1$-Lipschitz. Since $-|e|\le\mathsf q\cdot e-(1-|\mathsf q|)|e|=\mathsf q\cdot e-2r|e|$, on $B(x_0,r_1)$
+\[k(x)-w(x)\le s-r|x-x_0| .\]
+If $s<rr_1$, then $k<w$ near the boundary of the ball. Let $\zeta'=\zeta+\max(k-w,0)$ in the ball and $\zeta'=\zeta$ in the rest of a period cell around it, extended periodically. In the ball $\mathsf p\cdot x+\zeta'$ is the maximum of two $1$-Lipschitz functions, and near the boundary and outside it equals $w$. So it is locally $1$-Lipschitz and, adding up along segments, $1$-Lipschitz on $\R^2$. Hence $\zeta'\in\mathcal C$. But $\zeta'\ge\zeta$, $\zeta'(x_0)=\zeta(x_0)+s$, and $h>0$ where $\zeta'\ne\zeta$. So $\int_Qh(\zeta'-\zeta)>0$, which contradicts \eqref{proj}. If $h(x_0)<0$, the same argument works with $k=w(x_0)-s+|x-x_0|$ and $\min(k-w,0)$.
+
+(ii) The translates $\zeta(\cdot\pm te_i)$ belong to $\mathcal C$. We insert them into \eqref{proj}, add, and change variables using periodicity:
+\[0\ge\int_Qh(x)\bigl(\zeta(x+te_i)+\zeta(x-te_i)-2\zeta(x)\bigr)dx=-\int_Q\bigl(h(x+te_i)-h(x)\bigr)\bigl(\zeta(x+te_i)-\zeta(x)\bigr)dx .\]
+Dividing by $t^2$ and letting $t\to0$ we get $\int_Q\partial_ih\,\partial_i\zeta\ge0$ by dominated convergence. We sum over $i$. Since $\int_Q\mathsf p\cdot\nabla h=0$, it follows that $\int_Q\nabla w\cdot\nabla h\ge0$, and $\nabla h=\nabla v-\nabla w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{trunc}]
+Let $u=Ax+\varphi$ with a $Q$-periodic Lipschitz map $\varphi$. If $|A|>1$, we use $\D\ge2P-1$, which was shown in the proof of Lemma \ref{A1}. As $2P-1$ is convex, $\int_Q\D(\nabla u)\ge2P(A)-1=\D(A)$.
+
+Let $|A|\le1$. Then $|A^1|\le1$, and we apply Lemma \ref{A2} to $v=u^1$, the first component of $u$, with $\mathsf p=A^1$. By (i), at almost every point either $\nabla w=\nabla u^1$ and $|\nabla u^1|\le1$, or $|\nabla w|=1$. In both cases Lemma \ref{A1} with $z=\nabla w$ gives
+\[\D(\nabla u)\ge\det(\nabla w,\nabla u^2)+\nabla w\cdot(\nabla u^1-\nabla w).\]
+We integrate over $Q$. Since $(w,u^2)-Ax$ is periodic, the integral of the first term is $\det A$. By (ii) the integral of the second term is nonnegative. So $\int_Q\D(\nabla u)\ge\det A=\D(A)$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{AcerbiFusco} E. Acerbi, N. Fusco, Semicontinuity problems in the calculus of variations, Arch. Rational Mech. Anal. 86 (1984), 125--145.
+\bibitem{Agazzi} A. Agazzi, K. Astala, R. Ba\~nuelos, G. Bruno, G. Cassese, D. Faraco, A. Guerra, M. Hormozi, B. Kirchheim, A. Koski, V. Kova\v{c}, J. Kristensen, F. Pasqualotto, I. Prause, E. Saksman, V. \v{S}ver\'ak, L. Sz\'ekelyhidi, R. Tione, A. Volberg, H. Yang, Sharp higher integrability theory, Part I: The $L^p$-norm of the Beurling--Ahlfors transform, preprint, \href{https://arxiv.org/abs/2609.28311}{arXiv:2609.28311v2} (2026).
+\bibitem{ABGP} A. Agazzi, G. Bruno, A. Guerra, F. Pasqualotto, Morrey's problem in $\R^{2\times4}$ and $\R^{3\times3}_{\mathrm{sym}}$, preprint, \href{https://arxiv.org/abs/2608.12298}{arXiv:2608.12298} (2026).
+\bibitem{AFGKK} K. Astala, D. Faraco, A. Guerra, A. Koski, J. Kristensen, The local Burkholder functional, quasiconvexity and geometric function theory, preprint, \href{https://arxiv.org/abs/2309.03495}{arXiv:2309.03495} (2023).
+\bibitem{AIPS} K. Astala, T. Iwaniec, I. Prause, E. Saksman, Burkholder integrals, Morrey's problem and quasiconformal mappings, J. Amer. Math. Soc. 25 (2012), 507--531.
+\bibitem{Ball77} J. M. Ball, Convexity conditions and existence theorems in nonlinear elasticity, Arch. Rational Mech. Anal. 63 (1977), 337--403.
+\bibitem{BallOpen} J. M. Ball, Some open problems in elasticity, in: Geometry, Mechanics, and Dynamics, Springer, 2002, 3--59.
+\bibitem{BP} G. Bruno, F. Pasqualotto, Quasiconvexity for the Dacorogna--Marcellini energy, preprint, \href{https://arxiv.org/abs/2608.06367}{arXiv:2608.06367} (2026).
+\bibitem{Burkholder} D. L. Burkholder, Differential subordination of harmonic functions and martingales, in: Harmonic Analysis and Partial Differential Equations, Springer, 1989, 1--23.
+\bibitem{Cassese} G. Cassese, A solution to Morrey's problem in $\R^{2\times m}$, preprint, \href{https://arxiv.org/abs/2608.03488}{arXiv:2608.03488} (2026).
+\bibitem{Dacorogna} B. Dacorogna, Direct Methods in the Calculus of Variations, 2nd ed., Springer, 2008.
+\bibitem{DP} K. Domelevo, S. Petermichl, The Bellman function of the Beurling--Ahlfors transform, preprint, \href{https://arxiv.org/abs/2612.35448}{arXiv:2612.35448} (2026).
+\bibitem{EG} L. C. Evans, R. F. Gariepy, Measure Theory and Fine Properties of Functions, revised ed., CRC Press, 2015.
+\bibitem{GMN} I.-D. Ghiba, R. J. Martin, P. Neff, Rank-one convexity implies polyconvexity in isotropic planar incompressible elasticity, J. Math. Pures Appl. 116 (2018), 88--104.
+\bibitem{Guerra} A. Guerra, Quasiconvexity of the Burkholder function on symmetric matrices, preprint, \href{https://arxiv.org/abs/2608.23388}{arXiv:2608.23388} (2026).
+\bibitem{GK} A. Guerra, J. Kristensen, Automatic quasiconvexity of homogeneous isotropic rank-one convex integrands, Arch. Ration. Mech. Anal. 245 (2022), 479--500.
+\bibitem{KS} D. Kinderlehrer, G. Stampacchia, An Introduction to Variational Inequalities and Their Applications, Academic Press, 1980.
+\bibitem{Kirszbraun} M. D. Kirszbraun, \"Uber die zusammenziehende und Lipschitzsche Transformationen, Fund. Math. 22 (1934), 77--108.
+\bibitem{MGN} R. J. Martin, I.-D. Ghiba, P. Neff, Rank-one convexity implies polyconvexity for isotropic, objective and isochoric elastic energies in the two-dimensional case, Proc. Roy. Soc. Edinburgh Sect. A 147 (2017), 571--597.
+\bibitem{Morrey} C. B. Morrey, Quasi-convexity and the lower semicontinuity of multiple integrals, Pacific J. Math. 2 (1952), 25--53.
+\bibitem{Sard} A. Sard, The measure of the critical values of differentiable maps, Bull. Amer. Math. Soc. 48 (1942), 883--890.
+\bibitem{Song} S. Song, Rank-one convexity does not imply quasiconvexity for isotropic energies in three dimensions: compressible and incompressible elasticity, preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.25591723}{doi:10.5281/zenodo.25591723} (2026).
+\bibitem{Sverak90} V. \v{S}ver\'ak, Examples of rank-one convex functions, Proc. Roy. Soc. Edinburgh Sect. A 114 (1990), 237--242.
+\bibitem{Sverak92} V. \v{S}ver\'ak, Rank-one convexity does not imply quasiconvexity, Proc. Roy. Soc. Edinburgh Sect. A 120 (1992), 185--189.
+\bibitem{Szekelyhidi} L. Sz\'ekelyhidi, Rank-one convex hulls in $\R^{2\times2}$, Calc. Var. Partial Differential Equations 22 (2005), 253--281.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+name = "sdelta"
+version = "0.1.0"
+defaultTargets = ["SDelta"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "SDelta"
+srcDir = "src"
+# every file of src/; the main theorem is in Main.lean
+roots = [
+  "A", "A2", "A8Area", "A8Band", "A8Box", "A8Compact", "A8Cost", "A8Debit", "A8Distance", "A8High",
+  "A8Length", "A8Normal", "A8Projection", "A8Thin", "A8Tube", "AlphaMeas8", "AwayBand8", "AwayChord8",
+  "AwayDrop8", "AwayGap8", "AwayLength8", "AwayPoint8", "AwayProduct8", "AwayTest8", "AwayUniform8", "B",
+  "B1Chord", "B1Stage", "B2Compare8", "B2Stage", "B4Stage", "BandLength8", "Bridge", "C", "C8Direction",
+  "C8Exit", "C8Slope", "C8Stage", "CAlgebra", "CBasic", "CEll", "CInt", "Cone", "D", "D1", "D2", "D3",
+  "D8Alpha", "D8Caps", "D8Directions", "D8Local", "D8Net", "D8Pack", "D8Series", "D8Stage", "D8Strip",
+  "D8Sum", "D8Thick", "D8Thin", "D8Total", "D8Tube", "DLocal", "DNorm", "Diff", "E11", "E12", "E13", "E14",
+  "E1Candidates", "E1Class", "E1Coordinates", "E1Filters", "E1First", "E1Hits", "E1Nets", "E1Open",
+  "E1Point", "E1Psi", "E1Ray", "E1Root", "E1Select", "E1Stage", "E1Unique", "E2", "E2All", "E2Area",
+  "E2Axis", "E2Band", "E2Chart", "E2Cone", "E2Count", "E2Cover", "E2Domain", "E2Fubini", "E2Graph", "E2Line",
+  "E2Mass", "E2Normal", "E2Price", "E2Series", "E2Slope", "E2Stage", "E2Sum", "E2Total", "E2Turn", "E3Stage",
+  "E4Stage", "E7", "E7Three", "E7Two", "EArea", "EBlocks", "EBoundary", "ECOne", "EChord", "ECross",
+  "EDense", "EDrop", "EGain", "ELayer", "ELeft", "ELevels", "EMargin", "ENear", "EOpt", "EPacking", "EReg",
+  "EScale", "ESharp", "ESmooth", "ETrim", "Eight", "EightAudit", "EightInterfaces", "EightLimits",
+  "EightSets", "EightSum", "EightUniform", "FArc", "FChart", "FCover", "FCross", "FDebit", "FExtend",
+  "FFoot", "FLines", "FLive", "FPartition", "FPay", "FPeak", "FReduction", "FRegular", "FSharp", "FSlope",
+  "FStrip", "FTrace", "FUnique", "FWeight", "Final", "Five8", "FlatTop8", "GArea", "GCount", "GCrit",
+  "GDense", "GEndpoint", "GFinal", "GGap", "GGraph", "GJets", "GJoint", "GLevel", "GMono", "GNull", "GOff",
+  "GOp", "GPert", "GSard", "GSlice", "GTang", "GTangent", "GammaAxis", "GammaCover", "GammaEigen",
+  "GammaGraph", "GammaTau", "HActual", "HBase", "HChain", "HChord", "HColumns", "HCount", "HDensity",
+  "HEdge", "HFinal", "HFubini", "HOrient", "HPoint", "HPull", "HSign", "Hessian8", "ICap", "IFar", "IGlobal",
+  "IInt", "ILimit", "ILocal", "IPatch", "IPeriod", "IRotate", "IWindow", "JChain", "JChart", "JDom",
+  "JExtend", "JFrame", "JGlue", "JGrid", "JIdentity", "JLocal", "JPoint", "JPosition", "JRatio", "JSpeed",
+  "JSum", "JTransfer", "JVelocity", "KBad", "KBend", "KCurve", "KDepth", "KEUpper", "KGamma", "KIdentity",
+  "KLength", "KLevel", "KLip", "KLock", "KLusin", "KOut", "KPatch", "KQuad", "KRegion", "KSecond", "KSelect",
+  "KSharp", "KShrink", "KSide", "KSigma", "KSlope", "KSupport", "KTilt", "KTransverse", "KTurn", "KUniform",
+  "KWitness", "LActual", "LArc", "LArcUniform", "LBoth", "LBudget", "LCell", "LChart", "LDepth", "LEnvelope",
+  "LFubini", "LHit", "LImage", "LInverse", "LJac", "LLocal", "LLoss", "LPair", "LRay", "LSpeed", "LStrip",
+  "LTotal", "LUniform", "MBase", "MCells", "MCharge", "MChart", "MCoord", "MEndA", "MEndB", "MEndC",
+  "MFirst", "MFold", "MGood", "MGoodT", "MInA", "MInB", "MInC", "MLength", "MLocal", "MNear", "MNice",
+  "MOut", "MPick", "MPiece", "MPlane", "MTau", "MThmFive", "MTwoSide", "Main", "NormalEight", "PairAway8",
+  "PairToward8", "Period", "PostA8", "PostD8", "PostE1", "PostE2", "PostE4", "QC", "ScaleBounds8",
+  "ScaleHits8", "ScaleMass8", "ScalePair8", "ScaleSum8", "SideAngle8", "SideFacts8", "SideMove8",
+  "SideShift8", "SideSign8", "Six8", "StageEight", "Support8", "TAway", "TChart", "TCopies", "TCount",
+  "TDepth", "TDirection", "TEdge", "TExc", "TFare", "TFinal", "TGainArea", "TLift", "TMaximal", "TMeasure",
+  "TNear", "TOuter", "TParam", "TRay", "TRayMax", "TSecond", "TSplit", "TTransfer", "TileLength8",
+  "TowardAbsorb8", "TowardDrop8", "TowardInterp8", "TowardLinear8", "TowardMove8", "TowardSize8",
+  "TowardTest8",
+]
