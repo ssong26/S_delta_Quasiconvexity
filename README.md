@@ -1,6 +1,9 @@
 # A family of isotropic quasiconvex functions on 2×2 matrices that are not polyconvex
 
-Siyuan Song. Paper: [`paper/S_delta_paper.pdf`](paper/S_delta_paper.pdf), source [`paper/S_delta_paper.tex`](paper/S_delta_paper.tex).
+[![Verify Lean proofs](https://github.com/ssong26/S_delta_Quasiconvexity/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ssong26/S_delta_Quasiconvexity/actions/workflows/verify.yml?query=branch%3Amain)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25773131-blue)](https://doi.org/10.5281/zenodo.25773131)
+
+Siyuan Song. Paper: [`paper/S_delta_paper.pdf`](paper/S_delta_paper.pdf), source [`paper/S_delta_paper.tex`](paper/S_delta_paper.tex); Zenodo, version v1.0.0, https://doi.org/10.5281/zenodo.25773131.
 
 ## Result
 
